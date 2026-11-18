@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Send Documents | Bill Layne Insurance Agency</title>
-    <meta name="description" content="Securely upload documents, photos, and files to Bill Layne Insurance Agency in Elkin, NC. Snap a photo or upload a file — it's that easy.">
+    <meta name="description" content="Securely upload documents, photos, and files to Bill Layne Insurance Agency in Elkin, NC. Snap a photo or upload a file — we'll take it from here.">
     <link rel="icon" href="https://fav.farm/📄" />
     <meta property="og:title" content="Send Documents | Bill Layne Insurance">
     <meta property="og:description" content="Securely send documents to your insurance agent. Snap a photo or upload a file.">
@@ -19,662 +19,437 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800;900&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
-    <style>
-        *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
-        :root{
-            --navy:#061b36;--navy-light:#0b2b59;--navy-panel:#082044;--blue:#1657d9;--blue-light:#3478ff;
-            --blue-glow:rgba(22,87,217,0.24);--gold:#f7b731;--gold-light:#ffd36a;
-            --green:#16c784;--green-light:#50e0a4;--gray-50:#f6f8fc;--gray-100:#eef3fb;
-            --gray-200:#e2e8f0;--gray-300:#cbd5e1;--gray-400:#94a3b8;--gray-500:#64748b;
-            --gray-600:#475569;--gray-700:#334155;--gray-800:#172033;--red:#ef4444;
-            --radius:16px;--radius-sm:12px;--radius-lg:24px;--radius-xl:30px;
-            --shadow:0 12px 35px rgba(13,35,73,0.08);--shadow-lg:0 22px 70px rgba(10,31,66,0.16)
-        }
-        html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
-        body{font-family:'DM Sans',-apple-system,BlinkMacSystemFont,sans-serif;background:linear-gradient(180deg,#f7faff 0%,#eef4ff 45%,#ffffff 100%);color:var(--gray-700);line-height:1.6;overflow-x:hidden;-webkit-font-smoothing:antialiased}
-        a,button,input,select,textarea,label,[role="button"]{-webkit-tap-highlight-color:rgba(37,99,235,0.15);touch-action:manipulation}
-
-        /* ======= HERO ======= */
-        .hero{position:relative;min-height:700px;padding:26px 20px 104px;overflow:hidden;background:radial-gradient(circle at 78% 12%,rgba(37,99,235,.32),transparent 34%),linear-gradient(135deg,#04142b 0%,#06224b 54%,#0a3471 100%)}
-        .hero::after{content:'';position:absolute;left:0;right:0;bottom:-1px;height:120px;background:linear-gradient(180deg,rgba(246,248,252,0) 0%,#f6f8fc 82%)}
-        .hero-bg{position:absolute;inset:0;background:radial-gradient(circle at 80% 42%,rgba(29,89,198,.34),transparent 34%),radial-gradient(circle at 20% 16%,rgba(247,183,49,.12),transparent 26%);z-index:0}
-        .site-nav{position:relative;z-index:3;max-width:1120px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;gap:16px}
-        .brand-lockup{display:flex;align-items:center;gap:12px;color:white;text-decoration:none;min-width:0}
-        .brand-mark{width:48px;height:48px;border:2px solid var(--gold);border-radius:14px;display:grid;place-items:center;color:white;font-family:'Plus Jakarta Sans',sans-serif;font-size:20px;font-weight:900;box-shadow:inset 0 0 0 1px rgba(255,255,255,.1)}
-        .brand-text{font-family:'Plus Jakarta Sans',sans-serif;font-weight:900;letter-spacing:.04em;line-height:1.05;text-transform:uppercase}
-        .brand-text strong{display:block;font-size:17px;color:white}
-        .brand-text span{display:block;font-size:13px;color:var(--gold);letter-spacing:.14em}
-        .nav-actions{display:flex;align-items:center;gap:12px}
-        .nav-upload{height:50px;padding:0 22px;border-radius:12px;background:linear-gradient(180deg,#ffcd57,#f5a912);color:#071a35;font-family:'Plus Jakarta Sans',sans-serif;font-size:14px;font-weight:900;text-decoration:none;display:inline-flex;align-items:center;gap:10px;box-shadow:0 12px 28px rgba(247,183,49,.32)}
-        .nav-menu{width:48px;height:48px;border:1px solid rgba(255,255,255,.18);border-radius:12px;background:rgba(255,255,255,.08);color:white;font-size:22px;display:grid;place-items:center}
-        .hero-inner{position:relative;z-index:2;max-width:1220px;margin:58px auto 0;display:grid;grid-template-columns:minmax(0,520px) minmax(520px,700px);gap:0;align-items:center}
-        .hero-content{max-width:570px;color:white}
-        .hero-badge{display:inline-flex;align-items:center;gap:8px;padding:7px 15px;border:1px solid rgba(247,183,49,.5);background:rgba(247,183,49,.12);color:var(--gold-light);border-radius:50px;font-family:'Plus Jakarta Sans',sans-serif;font-size:12px;font-weight:800;letter-spacing:.09em;text-transform:uppercase;margin-bottom:20px}
-        .hero-badge i{font-size:12px}
-        .hero h1{font-family:'Plus Jakarta Sans',sans-serif;font-size:clamp(38px,6.6vw,66px);font-weight:900;color:white;line-height:1;margin:0 0 22px;letter-spacing:0}
-        .hero h1 span{color:var(--gold)}
-        .hero-sub{font-size:clamp(16px,2.2vw,20px);color:rgba(255,255,255,0.86);max-width:520px;margin:0 0 28px;font-weight:600;line-height:1.55}
-        .hero-actions{display:flex;gap:14px;flex-wrap:wrap;align-items:center}
-        .hero-btn{min-height:58px;border-radius:14px;padding:0 28px;font-family:'Plus Jakarta Sans',sans-serif;font-size:16px;font-weight:900;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;gap:11px}
-        .hero-btn-primary{background:linear-gradient(180deg,#ffcf58,#f3a80d);color:#061b36;box-shadow:0 18px 36px rgba(247,183,49,.32)}
-        .hero-btn-secondary{border:1.5px solid rgba(255,255,255,.55);color:white;background:rgba(255,255,255,.06)}
-        .hero-visual{position:relative;min-height:520px;display:flex;align-items:center;justify-content:center;overflow:visible}
-        .hero-visual::before{content:'';position:absolute;width:74%;height:58%;left:50%;top:50%;transform:translate(-50%,-50%);background:radial-gradient(circle,rgba(58,130,255,.5),rgba(58,130,255,0) 70%);filter:blur(36px);z-index:0;pointer-events:none}
-        .hero-art{position:relative;z-index:1;display:block;width:min(660px,112%);max-width:none;height:auto;filter:drop-shadow(0 30px 60px rgba(0,0,0,.34));transform:none}
-        @keyframes bounce{0%,20%,50%,80%,100%{transform:translateY(0)}40%{transform:translateY(-12px)}60%{transform:translateY(-6px)}}
-
-        /* ======= STEPS ======= */
-        .steps-section{padding:54px 20px 16px;max-width:780px;margin:0 auto}
-        .section-label{font-family:'Plus Jakarta Sans',sans-serif;font-size:13px;font-weight:900;color:var(--blue);text-transform:uppercase;letter-spacing:.16em;text-align:center;margin-bottom:7px}
-        .steps-title{font-family:'Plus Jakarta Sans',sans-serif;font-size:clamp(28px,5vw,40px);font-weight:900;text-align:center;color:var(--navy);margin-bottom:30px;line-height:1.06;letter-spacing:-.01em}
-        .steps-row{display:grid;gap:14px;margin-bottom:8px}
-        .step-card{display:grid;grid-template-columns:auto 1fr;gap:18px;align-items:center;padding:22px 24px;background:white;border-radius:20px;box-shadow:var(--shadow);border:1px solid rgba(226,232,240,.9);transition:transform .2s,box-shadow .2s}
-        .step-card:hover{transform:translateY(-3px);box-shadow:var(--shadow-lg)}
-        .step-icon{position:relative;width:66px;height:66px;border-radius:20px;display:flex;align-items:center;justify-content:center;font-size:27px;color:white;flex-shrink:0}
-        .step-1 .step-icon{background:linear-gradient(135deg,#3a82ff,#1657d9);box-shadow:0 10px 22px rgba(22,87,217,.32)}
-        .step-2 .step-icon{background:linear-gradient(135deg,#ffd36a,#f3a80d);box-shadow:0 10px 22px rgba(243,168,13,.32)}
-        .step-3 .step-icon{background:linear-gradient(135deg,#4fe0a3,#059669);box-shadow:0 10px 22px rgba(5,150,105,.32)}
-        .step-num-badge{position:absolute;top:-9px;left:-9px;width:28px;height:28px;border-radius:50%;background:white;color:var(--navy);font-family:'Plus Jakarta Sans',sans-serif;font-size:14px;font-weight:900;display:grid;place-items:center;box-shadow:0 3px 9px rgba(6,27,54,.18)}
-        .step-num{font-family:'Plus Jakarta Sans',sans-serif;font-size:12px;font-weight:900;text-transform:uppercase;letter-spacing:.13em;color:var(--blue);margin-bottom:4px}
-        .step-2 .step-num{color:#d97706}.step-3 .step-num{color:#059669}
-        .step-label{font-family:'Plus Jakarta Sans',sans-serif;font-size:21px;font-weight:900;color:var(--navy);line-height:1.15;margin-bottom:5px}
-        .step-copy{font-size:15px;color:var(--gray-600);line-height:1.5}
-
-        /* ======= TRUST BAR ======= */
-        .trust-bar{position:relative;z-index:4;max-width:1000px;margin:-74px auto 0;padding:0 20px}
-        .trust-items{display:grid;grid-template-columns:repeat(3,1fr);gap:0;background:white;border-radius:18px;box-shadow:0 24px 70px rgba(10,31,66,.16);border:1px solid rgba(226,232,240,.8);overflow:hidden}
-        .trust-item{display:grid;grid-template-columns:44px 1fr;gap:13px;align-items:center;padding:18px 20px;border-right:1px solid #eef2f7}
-        .trust-item:last-child{border-right:none}
-        .trust-item > i{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;font-size:18px}
-        .ti-text{min-width:0}
-        .ti-text strong{display:block;font-family:'Plus Jakarta Sans',sans-serif;color:var(--navy);font-size:14px;margin-bottom:3px;line-height:1.2}
-        .ti-text small{display:block;font-size:12px;line-height:1.4;color:#64748b}
-        .trust-item .ti-lock{background:#e8fff5;color:var(--green)}.trust-item .ti-shield{background:#eff6ff;color:var(--blue)}.trust-item .ti-clock{background:#fff7df;color:var(--gold)}
-
-        /* ======= DOCUMENT TYPES ======= */
-        .send-types{max-width:780px;margin:0 auto;padding:6px 20px 28px}
-        .send-types-title{font-family:'Plus Jakarta Sans',sans-serif;font-size:13px;font-weight:900;color:var(--blue);text-transform:uppercase;letter-spacing:.16em;margin:0 0 16px;text-align:center}
-        .send-type-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
-        .send-type{background:white;border:1px solid rgba(226,232,240,.9);border-radius:18px;min-height:108px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:11px;text-align:center;padding:16px 10px;box-shadow:0 8px 22px rgba(13,35,73,.05);transition:transform .2s,box-shadow .2s,border-color .2s}
-        .send-type:hover{transform:translateY(-3px);box-shadow:0 16px 32px rgba(13,35,73,.12);border-color:#c7dbff}
-        .send-type-ic{width:50px;height:50px;border-radius:15px;display:grid;place-items:center;font-size:22px}
-        .send-type span{font-size:13.5px;font-weight:800;color:var(--navy);line-height:1.2}
-        .st-blue{background:#eff6ff;color:#1657d9}.st-gold{background:#fff7df;color:#d97706}.st-green{background:#e8fff5;color:#059669}.st-purple{background:#f3e8ff;color:#7c3aed}.st-red{background:#fee2e2;color:#ef4444}.st-teal{background:#ccfbf1;color:#0d9488}.st-indigo{background:#e0e7ff;color:#4f46e5}.st-slate{background:#eef2f7;color:#475569}
-
-        /* ======= FORM SECTION ======= */
-        .main-upload-wrap{max-width:1120px;margin:0 auto;padding:12px 20px 46px;display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:22px;align-items:start}
-        .form-section{padding:0;max-width:none;margin:0}
-        .form-card{background:white;border-radius:22px;padding:30px;box-shadow:var(--shadow-lg);border:1px solid rgba(226,232,240,.9)}
-        .form-header{text-align:center;margin-bottom:26px}
-        .form-header h2{font-family:'Plus Jakarta Sans',sans-serif;font-size:clamp(26px,4vw,34px);font-weight:900;color:var(--navy);margin-bottom:5px;line-height:1.08;letter-spacing:0}
-        .form-header p{font-size:14px;color:var(--gray-500)}
-        .form-group{margin-bottom:18px}
-        .form-label{display:block;font-size:13px;font-weight:700;color:var(--gray-700);margin-bottom:7px;letter-spacing:0.3px}
-        .form-label .required{color:var(--red);margin-left:2px}
-        .form-grid{display:grid;grid-template-columns:1fr 1fr;gap:0 14px}
-        .form-grid .wide{grid-column:1/-1}
-        .form-input{width:100%;height:52px;padding:0 16px;font-size:16px;font-family:'DM Sans',sans-serif;border:1.5px solid var(--gray-200);border-radius:12px;background:#fbfdff;color:var(--gray-800);transition:all 0.2s;-webkit-appearance:none;appearance:none}
-        .form-input:focus{outline:none;border-color:var(--blue);background:white;box-shadow:0 0 0 4px var(--blue-glow)}
-        .form-input::placeholder{color:var(--gray-400)}
-        select.form-input{cursor:pointer;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='20' height='20' viewBox='0 0 24 24' fill='none' stroke='%2394a3b8' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 14px center;padding-right:44px}
-        textarea.form-input{height:auto;min-height:80px;padding:14px 16px;resize:vertical}
-        .form-error{font-size:12px;color:var(--red);margin-top:5px;display:none}
-        .form-input.error{border-color:var(--red)}
-
-        /* ======= CUSTOM REQUEST BANNER ======= */
-        .custom-request-banner{display:none;margin:0 0 20px;border-radius:var(--radius);overflow:hidden;border:2px solid #f59e0b;background:linear-gradient(135deg,#fffbeb,#fef3c7)}
-        .custom-request-banner.active{display:block}
-        .custom-request-header{padding:14px 16px;display:flex;align-items:center;gap:10px}
-        .custom-request-header i{font-size:20px;color:#d97706}
-        .custom-request-header .crb-title{font-weight:700;font-size:15px;color:#92400e}
-        .custom-request-desc{padding:0 16px 14px;font-size:14px;color:#78350f;line-height:1.5}
-        .custom-request-ref{padding:0 16px 16px}
-        .custom-request-ref img{width:100%;max-width:400px;border-radius:10px;border:2px solid #fbbf24;box-shadow:0 4px 12px rgba(0,0,0,0.1)}
-        .custom-request-ref .ref-caption{margin-top:6px;font-size:11px;color:#a16207;font-weight:600;text-align:center}
-
-        .doc-example{display:none;margin:0 0 18px;border:1.5px solid #bfdbfe;border-radius:var(--radius);background:#eff6ff;overflow:hidden}
-        .doc-example.active{display:block}
-        .doc-example-header{display:flex;align-items:center;gap:10px;padding:12px 14px;color:#1e40af;font-weight:800;font-size:14px}
-        .doc-example-header i{font-size:18px;color:var(--blue)}
-        .doc-example-body{padding:0 14px 14px;display:grid;grid-template-columns:132px 1fr;gap:12px;align-items:center}
-        .doc-example-img{width:132px;aspect-ratio:1/1;object-fit:cover;border-radius:12px;border:2px solid white;box-shadow:0 4px 12px rgba(15,23,42,0.12);background:white}
-        .doc-example-copy{font-size:13px;line-height:1.45;color:#1e3a8a}
-        .doc-example-copy strong{display:block;margin-bottom:3px;color:#172554;font-size:13px}
-        @media(max-width:480px){.doc-example-body{grid-template-columns:1fr}.doc-example-img{width:100%;max-width:220px;margin:0 auto}.doc-example-copy{text-align:center}}
-
-        /* ======= STANDARD UPLOAD ZONE (non-photo mode) ======= */
-        .upload-zone{position:relative;border:2px dashed #7ba7ff;border-radius:18px;padding:34px 20px;text-align:center;cursor:pointer;transition:all 0.3s;background:linear-gradient(180deg,#fbfdff,#f4f8ff)}
-        .upload-zone:hover,.upload-zone.dragover{border-color:var(--blue);background:#eff6ff}
-        .upload-zone.has-files{border-color:var(--green);background:#f0fdf4;border-style:solid}
-        .upload-icon{width:70px;height:70px;border-radius:22px;background:#eef5ff;color:var(--blue);display:flex;align-items:center;justify-content:center;font-size:30px;margin:0 auto 14px;box-shadow:inset 0 0 0 1px #dbeafe}
-        .upload-zone.has-files .upload-icon{background:linear-gradient(135deg,var(--green),#059669);box-shadow:0 8px 24px rgba(16,185,129,0.3)}
-        .upload-text-main{font-family:'Plus Jakarta Sans',sans-serif;font-size:16px;font-weight:700;color:var(--navy);margin-bottom:5px}
-        .upload-text-sub{font-size:13px;color:var(--gray-500);margin-bottom:14px}
-        .upload-buttons{display:flex;flex-direction:column;gap:10px;width:100%;max-width:280px;margin:0 auto}
-        .upload-btn{display:flex;align-items:center;justify-content:center;gap:9px;padding:0 22px;border-radius:14px;font-size:15px;font-weight:800;font-family:'DM Sans',sans-serif;border:none;cursor:pointer;transition:all 0.2s;width:100%}
-        .upload-btn-camera{height:58px;background:var(--gold);color:var(--navy);box-shadow:0 10px 24px rgba(247,183,49,0.28);font-size:16px}
-        .upload-btn-camera:hover{background:#e89209;transform:translateY(-1px)}
-        .upload-btn-file{height:50px;background:white;color:var(--gray-600);border:2px solid var(--gray-200);font-size:14px}
-        .upload-btn-file:hover{border-color:var(--blue);color:var(--blue)}
-        .file-input{display:none}
-        .add-more-btn{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;height:46px;border-radius:var(--radius-sm);font-size:14px;font-weight:700;font-family:'DM Sans',sans-serif;border:2px dashed var(--gray-300);background:var(--gray-50);color:var(--gray-500);cursor:pointer;transition:all 0.2s;margin-top:10px}
-        .add-more-btn:hover{border-color:var(--blue);color:var(--blue);background:#eff6ff}
-        .file-list{margin-top:14px}
-        .file-item{display:flex;align-items:center;gap:10px;padding:10px 12px;background:white;border:1px solid var(--gray-200);border-radius:var(--radius-sm);margin-bottom:7px;animation:slideIn 0.3s ease}
-        @keyframes slideIn{from{opacity:0;transform:translateY(-8px)}to{opacity:1;transform:translateY(0)}}
-        .file-item-icon{width:38px;height:38px;border-radius:9px;display:flex;align-items:center;justify-content:center;font-size:15px;flex-shrink:0}
-        .file-item-icon.img{background:#ede9fe;color:#7c3aed}.file-item-icon.pdf{background:#fee2e2;color:var(--red)}.file-item-icon.doc{background:#dbeafe;color:var(--blue)}.file-item-icon.other{background:var(--gray-100);color:var(--gray-500)}
-        .file-item-info{flex:1;min-width:0}
-        .file-item-name{font-size:13px;font-weight:600;color:var(--gray-800);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-        .file-item-size{font-size:11px;color:var(--gray-400)}
-        .file-item-remove{width:40px;height:40px;border:none;background:var(--gray-100);border-radius:50%;color:var(--gray-500);cursor:pointer;display:flex;align-items:center;justify-content:center;transition:all 0.2s;flex-shrink:0;font-size:15px}
-        .file-item-remove:hover{background:#fee2e2;color:var(--red)}
-
-        /* ======= PHOTO INSPECTION MODE ======= */
-        .photo-mode-banner{background:linear-gradient(135deg,var(--navy),var(--navy-light));border-radius:var(--radius);padding:18px 20px;display:flex;align-items:center;gap:14px;margin-bottom:22px}
-        .photo-mode-icon{width:48px;height:48px;border-radius:12px;background:rgba(255,255,255,0.15);display:flex;align-items:center;justify-content:center;font-size:22px;color:var(--gold-light);flex-shrink:0}
-        .photo-mode-text h3{font-family:'Plus Jakarta Sans',sans-serif;font-size:15px;font-weight:800;color:white;margin-bottom:3px}
-        .photo-mode-text p{font-size:12px;color:rgba(255,255,255,0.7);line-height:1.4}
-
-        .photo-grid{display:flex;flex-direction:column;gap:14px}
-
-        /* Photo Card */
-        .photo-card{border-radius:var(--radius);border:2px solid var(--gray-200);background:white;overflow:hidden;transition:all 0.3s;box-shadow:0 2px 8px rgba(0,0,0,0.04)}
-        .photo-card.uploaded{border-color:var(--green);box-shadow:0 4px 16px rgba(16,185,129,0.15)}
-        .photo-card.required-missing{border-color:#fecaca}
-
-        .photo-card-header{display:flex;align-items:center;gap:12px;padding:14px 16px;background:var(--gray-50);border-bottom:1px solid var(--gray-100)}
-        .photo-card.uploaded .photo-card-header{background:#f0fdf4;border-bottom-color:#bbf7d0}
-        .photo-card-icon{width:40px;height:40px;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:17px;flex-shrink:0;background:#eff6ff;color:var(--blue)}
-        .photo-card.uploaded .photo-card-icon{background:#d1fae5;color:var(--green)}
-        .photo-card-title{flex:1;min-width:0}
-        .photo-card-title h4{font-family:'Plus Jakarta Sans',sans-serif;font-size:15px;font-weight:800;color:var(--navy);margin-bottom:2px}
-        .photo-card-title p{font-size:11px;color:var(--gray-500);line-height:1.3}
-        .photo-card-status{flex-shrink:0}
-        .status-badge{display:inline-flex;align-items:center;gap:5px;padding:5px 11px;border-radius:50px;font-size:11px;font-weight:700}
-        .status-badge.needed{background:#fef3c7;color:#92400e}
-        .status-badge.done{background:#d1fae5;color:#065f46}
-        .status-badge.optional{background:var(--gray-100);color:var(--gray-500)}
-
-        /* Photo card body: sample + upload side by side */
-        .photo-card-body{display:grid;grid-template-columns:1fr 1fr;gap:0}
-
-        .photo-sample{position:relative;background:var(--gray-800);overflow:hidden;min-height:160px;max-height:220px}
-        .photo-sample img{width:100%;height:100%;object-fit:cover;display:block}
-        .photo-sample-placeholder{height:100%;min-height:160px;display:flex;align-items:center;justify-content:center;background:linear-gradient(135deg,var(--navy),var(--blue));color:white;font-size:42px}
-        .sample-overlay{position:absolute;inset:0;background:rgba(0,0,0,0.3);display:flex;flex-direction:column;justify-content:flex-end;padding:10px 10px 10px}
-        .sample-label{position:absolute;top:8px;left:8px;background:rgba(0,0,0,0.7);color:white;font-size:9px;font-weight:800;text-transform:uppercase;letter-spacing:1px;padding:3px 8px;border-radius:50px;backdrop-filter:blur(4px)}
-        .sample-caption{font-size:10px;color:rgba(255,255,255,0.85);font-weight:600;line-height:1.3;text-align:center;width:100%}
-
-        .photo-upload-slot{display:flex;flex-direction:column;align-items:center;justify-content:center;padding:16px 12px;gap:10px;border-left:1px solid var(--gray-100);background:white;min-height:160px;transition:background 0.2s}
-        .photo-card.uploaded .photo-upload-slot{background:#f0fdf4;border-left-color:#bbf7d0}
-
-        /* Preview thumbnail when photo uploaded */
-        .photo-preview{position:relative;width:100%;height:130px;border-radius:10px;overflow:hidden;background:var(--gray-100)}
-        .photo-preview img{width:100%;height:100%;object-fit:cover}
-        .photo-preview-remove{position:absolute;top:5px;right:5px;width:28px;height:28px;border-radius:50%;background:rgba(0,0,0,0.6);border:none;color:white;cursor:pointer;display:flex;align-items:center;justify-content:center;font-size:12px;transition:background 0.2s}
-        .photo-preview-remove:hover{background:var(--red)}
-        .photo-preview-name{font-size:10px;color:var(--gray-500);text-align:center;margin-top:5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;width:100%;padding:0 4px}
-
-        /* Upload buttons inside slot */
-        .slot-empty-icon{width:44px;height:44px;border-radius:50%;background:var(--gray-100);display:flex;align-items:center;justify-content:center;font-size:18px;color:var(--gray-400)}
-        .slot-empty-text{font-size:11px;font-weight:600;color:var(--gray-400);text-align:center;line-height:1.3}
-        .slot-btn{display:flex;align-items:center;justify-content:center;gap:7px;border:none;border-radius:50px;font-weight:700;font-family:'DM Sans',sans-serif;cursor:pointer;transition:all 0.2s;padding:0 16px;width:100%}
-        .slot-btn:active{transform:scale(0.97)}
-        .slot-btn-camera{height:52px;font-size:14px;background:var(--gold);color:var(--navy);box-shadow:0 4px 14px rgba(245,158,11,0.35)}
-        .slot-btn-camera:hover{background:#e89209}
-        .slot-btn-file{height:46px;font-size:13px;background:var(--gray-100);color:var(--gray-600);margin-top:4px}
-        .slot-btn-file:hover{background:var(--gray-200)}
-
-        .photo-check{width:40px;height:40px;border-radius:50%;background:linear-gradient(135deg,var(--green),#059669);display:flex;align-items:center;justify-content:center;color:white;font-size:18px;box-shadow:0 4px 12px rgba(16,185,129,0.35);animation:popIn 0.4s cubic-bezier(0.16,1,0.3,1)}
-        @keyframes popIn{0%{transform:scale(0);opacity:0}100%{transform:scale(1);opacity:1}}
-
-        /* Photo progress bar */
-        .photo-progress-bar{margin-bottom:22px}
-        .photo-progress-header{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px}
-        .photo-progress-label{font-family:'Plus Jakarta Sans',sans-serif;font-size:13px;font-weight:700;color:var(--navy)}
-        .photo-progress-count{font-size:13px;font-weight:700;color:var(--blue)}
-        .photo-progress-track{height:8px;background:var(--gray-200);border-radius:50px;overflow:hidden}
-        .photo-progress-fill{height:100%;background:linear-gradient(90deg,var(--blue),var(--green));border-radius:50px;transition:width 0.4s cubic-bezier(0.16,1,0.3,1)}
-
-        /* ======= SUBMIT BTN ======= */
-        .submit-btn{width:100%;height:60px;border:none;border-radius:14px;background:linear-gradient(135deg,var(--blue),#0045bf);color:white;font-family:'Plus Jakarta Sans',sans-serif;font-size:17px;font-weight:900;cursor:pointer;transition:all 0.3s;box-shadow:0 14px 30px rgba(22,87,217,0.28);display:flex;align-items:center;justify-content:center;gap:10px;margin-top:26px;position:relative;overflow:hidden}
-        .submit-btn:hover:not(:disabled){transform:translateY(-2px);box-shadow:0 12px 32px rgba(37,99,235,0.45)}
-        .submit-btn:active:not(:disabled){transform:translateY(0)}
-        .submit-btn:disabled{opacity:0.5;cursor:not-allowed}
-        .submit-btn .shine{position:absolute;top:0;left:-100%;width:50%;height:100%;background:linear-gradient(to right,transparent,rgba(255,255,255,0.3),transparent);transform:skewX(-25deg);animation:btnshine 4s infinite}
-        @keyframes btnshine{0%,60%{left:-100%}100%{left:200%}}
-        .submit-reassure{display:flex;align-items:center;justify-content:center;gap:7px;margin:14px 0 0;font-size:12.5px;font-weight:600;color:var(--gray-500)}
-        .submit-reassure i{color:var(--green);font-size:12px}
-
-        /* ======= SENDING / SUCCESS ======= */
-        .sending-section{display:none;grid-column:1/-1;padding:60px 20px 40px;text-align:center;max-width:520px;margin:0 auto}
-        .sending-section.active{display:block}
-        .sending-spinner{width:70px;height:70px;border:5px solid var(--gray-200);border-top-color:var(--blue);border-radius:50%;animation:spin 0.8s linear infinite;margin:0 auto 22px}
-        @keyframes spin{to{transform:rotate(360deg)}}
-        .sending-section h2{font-family:'Plus Jakarta Sans',sans-serif;font-size:23px;font-weight:800;color:var(--navy);margin-bottom:10px}
-        .sending-section p{font-size:15px;color:var(--gray-500);line-height:1.7}
-        .sending-warning{display:flex;align-items:center;justify-content:center;gap:10px;background:#fef3c7;border:1px solid #fde68a;border-radius:var(--radius-sm);padding:14px 18px;margin-top:22px;font-size:14px;font-weight:600;color:#92400e}
-
-        .success-section{display:none;grid-column:1/-1;padding:60px 20px 40px;text-align:center;max-width:520px;margin:0 auto}
-        .success-section.active{display:block}
-        .success-check{width:96px;height:96px;border-radius:50%;background:linear-gradient(135deg,var(--green),#059669);color:white;display:flex;align-items:center;justify-content:center;font-size:42px;margin:0 auto 22px;box-shadow:0 12px 36px rgba(16,185,129,0.35);animation:popIn 0.5s cubic-bezier(0.16,1,0.3,1)}
-        .success-section h2{font-family:'Plus Jakarta Sans',sans-serif;font-size:27px;font-weight:900;color:var(--navy);margin-bottom:10px}
-        .success-section p{font-size:15px;color:var(--gray-600);margin-bottom:8px;line-height:1.7}
-        .confirmation-box{background:var(--navy);color:white;border-radius:var(--radius);padding:18px 22px;margin:18px 0;text-align:center}
-        .confirmation-label{font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:1.5px;color:var(--gold-light);margin-bottom:5px}
-        .confirmation-number{font-family:'Plus Jakarta Sans',monospace;font-size:26px;font-weight:900;letter-spacing:3px;color:white}
-        .confirmation-tip{font-size:11px;color:rgba(255,255,255,0.5);margin-top:7px}
-        .success-section .email-note{display:inline-flex;align-items:center;gap:8px;background:#f0fdf4;border:1px solid #bbf7d0;padding:12px 18px;border-radius:var(--radius-sm);font-size:13px;font-weight:600;color:#166534;margin:14px 0}
-        .success-actions{display:flex;flex-direction:column;gap:10px;margin-top:24px}
-        .success-btn{display:flex;align-items:center;justify-content:center;gap:10px;height:54px;border-radius:var(--radius);font-family:'Plus Jakarta Sans',sans-serif;font-size:15px;font-weight:700;text-decoration:none;transition:all 0.2s;border:none;cursor:pointer}
-        .success-btn-primary{background:linear-gradient(135deg,var(--blue),#4338ca);color:white;box-shadow:0 4px 16px rgba(37,99,235,0.3)}
-        .success-btn-secondary{background:white;color:var(--gray-700);border:2px solid var(--gray-200)}
-        .success-btn:hover{transform:translateY(-1px)}
-
-        /* ======= HELP + FOOTER ======= */
-        .help-section{padding:0;max-width:none;margin:0;position:sticky;top:16px}
-        .help-card{background:white;border-radius:22px;padding:26px;text-align:left;box-shadow:var(--shadow-lg);border:1px solid rgba(226,232,240,.9);position:relative;overflow:hidden}
-        .help-card::before{content:'';position:absolute;inset:0 0 auto;height:7px;background:linear-gradient(90deg,var(--blue),var(--gold));pointer-events:none}
-        .help-card h3{font-family:'Plus Jakarta Sans',sans-serif;font-size:20px;font-weight:900;color:var(--navy);margin:10px 0 8px;position:relative}
-        .help-card p{font-size:13px;color:#64748b;margin-bottom:22px;line-height:1.6;position:relative}
-        .help-actions{display:flex;flex-direction:column;gap:10px;position:relative}
-        .help-btn{display:flex;align-items:center;justify-content:center;gap:10px;min-height:52px;border-radius:14px;font-family:'Plus Jakarta Sans',sans-serif;font-size:14px;font-weight:900;text-decoration:none;transition:all 0.2s;border:none;cursor:pointer}
-        .help-btn-call{background:var(--gold);color:var(--navy);box-shadow:0 4px 16px rgba(245,158,11,0.3)}
-        .help-btn-call:hover{background:var(--gold-light);transform:translateY(-1px)}
-        .help-btn-email{background:#eef5ff;color:var(--blue);border:1px solid #dbeafe}
-        .help-btn-email:hover{background:#e0ecff}
-        .help-btn-messenger{background:linear-gradient(135deg,#0078FF,#00C6FF);color:white;box-shadow:0 4px 16px rgba(0,120,255,0.3)}
-        .help-btn-messenger:hover{background:linear-gradient(135deg,#0066DD,#00B0EE);transform:translateY(-1px)}
-        .help-hours{font-size:12px;color:#64748b;margin-top:14px;position:relative}
-        .security-note{margin-top:18px;background:#f4f8ff;border:1px solid #dbeafe;border-radius:16px;padding:16px;display:grid;grid-template-columns:38px 1fr;gap:12px;align-items:center}
-        .security-note i{width:38px;height:38px;border-radius:12px;background:var(--blue);color:white;display:grid;place-items:center}.security-note strong{display:block;font-family:'Plus Jakarta Sans',sans-serif;color:var(--navy);font-size:13px}.security-note span{display:block;font-size:12px;color:#64748b;line-height:1.35}
-        .footer-cta{background:linear-gradient(135deg,#0b3ea3,#005ce6);color:white;padding:28px 20px}
-        .footer-cta-inner{max-width:1120px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;gap:20px}
-        .footer-cta h2{font-family:'Plus Jakarta Sans',sans-serif;font-size:clamp(22px,4vw,30px);line-height:1.15;margin:0;font-weight:900}.footer-cta p{margin:6px 0 0;color:rgba(255,255,255,.78);font-size:14px}
-        .footer-cta a{min-height:54px;border-radius:14px;background:var(--gold);color:var(--navy);text-decoration:none;font-family:'Plus Jakarta Sans',sans-serif;font-weight:900;padding:0 22px;display:inline-flex;align-items:center;gap:10px;white-space:nowrap}
-        .footer{background:#031226;color:rgba(255,255,255,0.62);padding:36px 20px 100px;text-align:left}
-        .footer-inner{max-width:1120px;margin:0 auto;display:grid;grid-template-columns:1.2fr 1fr 1fr;gap:28px}
-        .footer-logo{height:42px;opacity:0.86;margin-bottom:14px}
-        .footer-name{font-family:'Plus Jakarta Sans',sans-serif;font-size:15px;font-weight:800;color:rgba(255,255,255,0.9);margin-bottom:4px}
-        .footer-info{font-size:12px;line-height:1.9}
-        .footer-info a{color:rgba(255,255,255,0.6);text-decoration:none}
-        .footer-info a:hover{color:var(--gold-light)}
-        .footer-copy{max-width:1120px;margin:26px auto 0;font-size:10px;text-transform:uppercase;letter-spacing:2px;opacity:0.46;text-align:center}
-        .footer-social{display:flex;gap:10px;margin-top:16px}
-        .footer-social a{width:40px;height:40px;border-radius:11px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.14);color:rgba(255,255,255,.82);display:grid;place-items:center;font-size:16px;text-decoration:none;transition:all .2s}
-        .footer-social a:hover{background:var(--gold);color:var(--navy);border-color:var(--gold);transform:translateY(-2px)}
-
-        /* ======= FAQ ======= */
-        .faq-section{max-width:760px;margin:0 auto;padding:6px 20px 40px}
-        .faq-title{font-family:'Plus Jakarta Sans',sans-serif;font-size:clamp(25px,4vw,34px);font-weight:900;text-align:center;color:var(--navy);margin-bottom:22px;line-height:1.08}
-        .faq-list{display:flex;flex-direction:column;gap:10px}
-        .faq-item{background:white;border:1px solid rgba(226,232,240,.9);border-radius:16px;box-shadow:var(--shadow);overflow:hidden}
-        .faq-item summary{list-style:none;cursor:pointer;display:flex;align-items:center;justify-content:space-between;gap:14px;padding:18px 20px;font-family:'Plus Jakarta Sans',sans-serif;font-size:15px;font-weight:800;color:var(--navy)}
-        .faq-item summary::-webkit-details-marker{display:none}
-        .faq-item summary .faq-q{display:flex;align-items:center;gap:11px}
-        .faq-item summary .faq-q i{color:var(--blue);font-size:15px;width:20px;text-align:center}
-        .faq-item summary .faq-chev{color:var(--gray-400);font-size:14px;transition:transform .25s;flex-shrink:0}
-        .faq-item[open] summary .faq-chev{transform:rotate(180deg);color:var(--blue)}
-        .faq-answer{padding:0 20px 18px 51px;font-size:14px;color:#64748b;line-height:1.6}
-        .faq-answer a{color:var(--blue);font-weight:700;text-decoration:none}
-
-        /* ======= MOBILE DOCK ======= */
-        .mobile-dock{display:none;position:fixed;bottom:0;left:0;right:0;z-index:90;background:rgba(255,255,255,0.97);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);border-top:1px solid var(--gray-200);box-shadow:0 -4px 20px rgba(0,0,0,0.08);padding:10px 16px;padding-bottom:max(10px,env(safe-area-inset-bottom))}
-        .dock-inner{display:flex;gap:10px}
-        .dock-btn{flex:1;height:46px;border-radius:12px;display:flex;align-items:center;justify-content:center;gap:7px;font-size:13px;font-weight:700;font-family:'DM Sans',sans-serif;text-decoration:none;transition:all 0.2s;border:none;cursor:pointer}
-        .dock-call{background:var(--gray-100);color:var(--gray-700)}.dock-upload{flex:2;background:linear-gradient(135deg,var(--blue),#4338ca);color:white;box-shadow:0 4px 16px rgba(37,99,235,0.3)}.dock-quote{background:var(--gold);color:var(--navy)}
-        @media(max-width:900px){
-            .hero{min-height:auto;padding-bottom:88px}
-            .site-nav{gap:10px}.brand-mark{width:42px;height:42px;border-radius:12px;font-size:18px}.brand-text strong{font-size:14px}.brand-text span{font-size:11px}.nav-upload{height:44px;padding:0 14px;font-size:13px}.nav-menu{width:44px;height:44px}
-            .hero-inner{grid-template-columns:1fr;margin-top:24px;gap:12px}
-            .hero-content{text-align:left}.hero-actions{display:grid;grid-template-columns:1fr 1fr;gap:12px;max-width:440px}.hero-btn{width:100%}
-            .hero-visual{min-height:auto;margin:8px 0 -14px;justify-content:center}.hero-art{width:min(520px,104%);transform:none}
-            .trust-bar{margin-top:-48px}.trust-items{grid-template-columns:1fr;border-radius:18px}.trust-item{border-right:none;border-bottom:1px solid #eef2f7;padding:15px 18px}.trust-item:last-child{border-bottom:none}
-            .main-upload-wrap{grid-template-columns:1fr;padding-top:14px}.help-section{position:static}
-            .footer-cta-inner{align-items:flex-start;flex-direction:column}.footer-cta a{width:100%;justify-content:center}
-            .footer-inner{grid-template-columns:1fr;text-align:left}
-            .mobile-dock{display:none}.footer{padding-bottom:44px}
-        }
-        @media(max-width:480px){
-            .hero{padding:14px 16px 60px}
-            .nav-upload span{display:none}.nav-upload{width:46px;padding:0;justify-content:center}.nav-menu{display:none}
-            .brand-text strong{font-size:13px}.brand-text span{font-size:10px}
-            .hero-inner{margin-top:18px;gap:8px}
-            .hero-badge{margin-bottom:13px;padding:6px 13px;font-size:11px}
-            .hero h1{font-size:33px;line-height:1.06;margin-bottom:11px}
-            .hero-sub{font-size:14px;margin-bottom:14px;line-height:1.45}
-            .hero-actions{max-width:none}.hero-btn{min-height:50px;font-size:15px;padding:0 12px;gap:8px}
-            .hero-visual{min-height:auto;margin:6px 0 -10px}.hero-art{width:min(430px,104%);max-width:none;transform:none}
-            .trust-bar{margin-top:-38px}
-            .steps-section{padding-top:42px}.step-card{grid-template-columns:auto 1fr;gap:15px;padding:18px}.step-icon{width:58px;height:58px;font-size:23px}.step-label{font-size:18px}.step-copy{font-size:14px}
-            .send-type-grid{grid-template-columns:repeat(2,1fr);gap:11px}.send-type{min-height:100px}
-            .main-upload-wrap{padding-left:14px;padding-right:14px}
-            .form-card{padding:22px 16px}
-            .form-grid{grid-template-columns:1fr}
-            .photo-card-body{grid-template-columns:1fr 1fr}
-            .photo-sample{min-height:140px;max-height:190px}
-            .photo-upload-slot{min-height:140px;padding:12px 10px}
-            .photo-preview{height:110px}
-            .footer-cta{padding:24px 16px}.footer{padding-left:16px;padding-right:16px}
-        }
-        @media(max-width:360px){
-            .photo-card-body{grid-template-columns:1fr}
-            .photo-sample{min-height:180px;max-height:220px;border-radius:0}
-            .photo-upload-slot{border-left:none;border-top:1px solid var(--gray-100)}
-        }
-    </style>
-<link rel="stylesheet" href="assets/upload-refinements.css">
-<link rel="stylesheet" href="assets/snap-hero.css?v=20261008">
-<link rel="preload" as="image" href="https://img.billlayneinsurance.com/i/2026/10/send-bill-docs-desktop-w62zdn.webp" media="(min-width:768px)" fetchpriority="high">
-<link rel="preload" as="image" href="https://img.billlayneinsurance.com/i/2026/10/smartphone-insurance-upload-scene-2-mobi-pudwyb.webp" media="(max-width:767px)" fetchpriority="high">
+    <link rel="stylesheet" href="assets/snap-hero.css?v=20261117">
 </head>
 <body>
 
-    <!-- HERO -->
-    <header class="hero snap-hero">
-        <div class="hero-bg"></div>
-        <nav class="site-nav" aria-label="Primary">
-            <a class="brand-lockup" href="https://www.billlayneinsurance.com">
-                <img class="snap-agency-logo" src="https://img.billlayneinsurance.com/i/2026/08/bli-agency-logo-4jqj2j.png" alt="Bill Layne Insurance" width="784" height="248" decoding="async">
-            </a>
-            <div class="nav-actions">
-                <a href="#upload-form" class="nav-upload"><i class="fas fa-arrow-up-from-bracket"></i><span>Start Upload</span></a>
-                <button type="button" class="nav-menu" onclick="document.getElementById('upload-form').scrollIntoView({behavior:'smooth',block:'start'});" aria-label="Go to upload form"><i class="fas fa-bars"></i></button>
-            </div>
-        </nav>
-        <div class="hero-inner">
-            <div class="hero-content">
+    <!-- ======= HERO + ABOVE-THE-FOLD UPLOAD STAGE ======= -->
+    <section class="hero-stage" id="top">
+        <div class="hero-navy-bg" aria-hidden="true"></div>
+
+        <!-- TOP NAVIGATION -->
+        <header class="site-header">
+            <nav class="site-nav" aria-label="Primary">
+                <a class="brand-lockup" href="https://www.billlayneinsurance.com">
+                    <img class="snap-agency-logo" src="https://img.billlayneinsurance.com/i/2026/08/bli-agency-logo-4jqj2j.png" alt="Bill Layne Insurance" width="784" height="248" decoding="async">
+                </a>
+                <div class="nav-actions">
+                    <a href="tel:3368351993" class="nav-call-btn" aria-label="Call Us at (336) 835-1993" title="Call Us (336) 835-1993">
+                        <i class="fas fa-phone" aria-hidden="true"></i>
+                        <span class="nav-call-number">Call (336) 835-1993</span>
+                    </a>
+                    <a href="sms:+13368279065" class="nav-sms-btn" aria-label="Text Us photos or documents at (336) 827-9065" title="Text Us (336) 827-9065">
+                        <i class="fas fa-comment-sms" aria-hidden="true"></i>
+                        <span class="nav-sms-label">Text</span>
+                    </a>
+                    <button type="button" class="nav-menu-pill" id="menuToggleBtn" aria-expanded="false" aria-controls="quickMenu">
+                        <i class="fas fa-bars" aria-hidden="true"></i>
+                        <span>Menu</span>
+                    </button>
+                </div>
+
+                <!-- QUICK NAVIGATION MENU -->
+                <div class="quick-menu" id="quickMenu" hidden>
+                    <a href="#upload-form" onclick="closeQuickMenu()"><i class="fas fa-arrow-up-from-bracket"></i> Upload Documents</a>
+                    <a href="#stepsSection" onclick="closeQuickMenu()"><i class="fas fa-list-ol"></i> How to Send Documents</a>
+                    <a href="#whatYouCanSend" onclick="closeQuickMenu()"><i class="fas fa-folder-open"></i> What You Can Send</a>
+                    <a href="#faqSection" onclick="closeQuickMenu()"><i class="fas fa-circle-question"></i> Common Questions</a>
+                    <div class="quick-menu-divider"></div>
+                    <a href="tel:3368351993"><i class="fas fa-phone"></i> Call (336) 835-1993</a>
+                    <a href="sms:+13368279065"><i class="fas fa-comment-dots"></i> Text (336) 827-9065</a>
+                    <a href="https://www.billlayneinsurance.com"><i class="fas fa-globe"></i> BillLayneInsurance.com</a>
+                </div>
+            </nav>
+        </header>
+
+        <!-- HERO GRID (Single-screen stack on mobile, 2-column split on desktop) -->
+        <div class="hero-grid">
+            <!-- LEFT / TOP: HEADLINE & STEPS -->
+            <div class="hero-copy">
                 <div class="hero-badge">SEND DOCUMENTS TO OUR LOCAL TEAM</div>
-                <h1>Your documents.<br><span>Sent in a snap.</span></h1>
-                <p class="hero-sub">Send photos, PDFs or forms straight to our local team&mdash;from your phone or computer.</p>
-                <div class="hero-actions">
-                    <a href="#upload-form" class="hero-btn hero-btn-primary"><i class="fas fa-arrow-up-from-bracket" aria-hidden="true"></i> Upload documents <span aria-hidden="true">&rarr;</span></a>
-                    <a href="#stepsSection" class="hero-btn hero-btn-secondary"><i class="fas fa-circle-play" aria-hidden="true"></i> See how it works</a>
-                </div>
-                <ul class="snap-features" aria-label="Upload options"><li><i class="fas fa-camera" aria-hidden="true"></i>Take a photo</li><li><i class="far fa-file" aria-hidden="true"></i>Choose a file</li><li><i class="far fa-paper-plane" aria-hidden="true"></i>Send to our team</li></ul>
-            </div>
-            <div class="hero-visual" aria-hidden="true">
-                <picture>
-                    <source srcset="assets/hero-upload-2026.webp" type="image/webp">
-                    <img class="hero-art" src="assets/hero-upload-2026.png" alt="" width="915" height="952" decoding="async">
-                </picture>
-            </div>
-        </div>
-    </header>
+                <h1>Send your documents.<br><span>We&rsquo;ll take it from here.</span></h1>
+                <p class="hero-sub">Upload photos, PDFs, or forms directly to our local team&mdash;from your phone or computer.</p>
 
-    <!-- MAIN FORM -->
-    <main class="main-upload-wrap">
-    <section class="form-section" id="upload-form">
-        <div class="form-card">
-            <div class="form-header">
-                <h2><i class="fas fa-paper-plane" style="color:var(--blue);margin-right:8px;"></i> Ready to send your documents?</h2>
-                <p>Fill in your info and attach your files below.</p>
-                <p class="snap-file-guidance">Photos (including HEIC/HEIF), PDFs, and Word documents. Maximum 10 MB per file.</p>
+                <div class="hero-how-row">
+                    <a href="#stepsSection" class="how-link">How to send documents <span aria-hidden="true">&darr;</span></a>
+                </div>
+
+                <ol class="hero-step-strip" aria-label="Three quick steps">
+                    <li><i class="far fa-user" aria-hidden="true"></i><span>1. Details</span></li>
+                    <li><i class="far fa-file" aria-hidden="true"></i><span>2. Attach</span></li>
+                    <li><i class="far fa-paper-plane" aria-hidden="true"></i><span>3. Send</span></li>
+                </ol>
+
+                <!-- Desktop-only reassurance list -->
+                <div class="desktop-trust-pills" aria-hidden="true">
+                    <span><i class="fas fa-lock"></i> Encrypted HTTPS Upload</span>
+                    <span><i class="fas fa-envelope-circle-check"></i> Instant Email Confirmation</span>
+                    <span><i class="fas fa-location-dot"></i> Local Elkin, NC Team</span>
+                </div>
             </div>
 
-            <form id="docForm" onsubmit="return false;">
-
-                <div class="form-grid">
-                <div class="form-group">
-                    <label class="form-label" for="fullName">Your Name <span class="required">*</span></label>
-                    <input type="text" id="fullName" class="form-input" placeholder="John Smith" required autocomplete="name">
-                    <div class="form-error" id="nameError">Please enter your name</div>
-                </div>
-
-                <div class="form-group">
-                    <label class="form-label" for="email">Email Address <span class="required">*</span></label>
-                    <input type="email" id="email" class="form-input" placeholder="john@example.com" required autocomplete="email">
-                    <div class="form-error" id="emailError">Please enter a valid email address</div>
-                </div>
-
-                <div class="form-group">
-                    <label class="form-label" for="phone">Phone Number</label>
-                    <input type="tel" id="phone" class="form-input" placeholder="(336) 555-1234" autocomplete="tel">
-                </div>
-
-                <div class="form-group" id="docTypeGroup">
-                    <label class="form-label" for="docType">What Are You Sending? <span class="required">*</span></label>
-                    <select id="docType" class="form-input" required>
-                        <option value="" disabled selected>Choose one...</option>
-                        <option value="Auto Claim / Accident Photos">Auto Claim / Accident Photos</option>
-                        <option value="Photo of Damage">Photo of Damage</option>
-                        <option value="Tow Bill">Tow Bill / Towing Receipt</option>
-                        <option value="Estimate / Repair Bill">Estimate / Repair Bill</option>
-                        <option value="Letter or Notice">Letter or Notice I Received</option>
-                        <option value="Declarations Page">Declarations Page / Current Policy</option>
-                        <option value="Drivers License">Driver's License</option>
-                        <option value="Vehicle Registration">Vehicle Registration</option>
-                        <option value="Application / Form">Application or Form</option>
-                        <option value="Proof of Prior Insurance">Proof of Prior Insurance</option>
-                        <option value="Home Inspection Photos">Home Insurance Photos</option>
-                        <option value="Other">Other Document</option>
-                    </select>
-                </div>
-
-                <div class="form-group wide">
-                    <label class="form-label" for="notes">Notes <span style="font-weight:400;color:var(--gray-400);">(optional)</span></label>
-                    <textarea id="notes" class="form-input" placeholder="Anything else we should know? (e.g., 'This is for my claim from last week')" rows="2"></textarea>
-                </div>
-                </div>
-
-                <div class="doc-example" id="docExample" aria-live="polite">
-                    <div class="doc-example-header">
-                        <i class="fas fa-circle-info"></i>
-                        <span id="docExampleTitle">Example</span>
-                    </div>
-                    <div class="doc-example-body">
-                        <img class="doc-example-img" id="docExampleImg" src="" alt="" loading="lazy" decoding="async" fetchpriority="low">
-                        <div class="doc-example-copy">
-                            <strong id="docExampleHeading">What to send</strong>
-                            <span id="docExampleText"></span>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- ===== CUSTOM REQUEST BANNER (shown when agent sends custom request) ===== -->
-                <div class="custom-request-banner" id="customRequestBanner">
-                    <div class="custom-request-header">
-                        <i class="fas fa-clipboard-list"></i>
-                        <span class="crb-title">Your agent is requesting:</span>
-                    </div>
-                    <div class="custom-request-desc" id="customRequestDesc"></div>
-                    <div class="custom-request-ref" id="customRequestRef" style="display:none;">
-                        <img id="customRequestRefImg" src="" alt="Reference image from your agent">
-                        <div class="ref-caption"><i class="fas fa-info-circle" style="margin-right:3px;"></i> Reference image from your agent</div>
-                    </div>
-                </div>
-
-                <!-- ===== UPLOAD AREA ===== -->
-                <div class="form-group">
-                    <label class="form-label">
-                        Attach Files <span class="required">*</span>
-                        <span style="font-weight:400;color:var(--gray-400);"> — Multiple files OK</span>
-                    </label>
-                    <p class="attachment-guidance">Selected files stay on this page until you press Send My Documents. Each file must be 10 MB or smaller.</p>
-
-                    <!-- STANDARD UPLOAD (shown by default, hidden in photo mode) -->
-                    <div id="standardUploadArea">
-                        <div class="upload-zone" id="uploadZone">
-                            <div class="upload-icon" id="uploadIcon"><i class="fas fa-cloud-arrow-up"></i></div>
-                            <div class="upload-text-main" id="uploadTextMain" role="status" aria-live="polite">Tap to add your files</div>
-                            <div class="upload-text-sub">Phone photos (including HEIC), PDFs, and Word files. Up to 10 MB per file; multiple files welcome.</div>
-                            <div class="upload-buttons">
-                                <button type="button" class="upload-btn upload-btn-camera" onclick="openCamera('cameraInput')">
-                                    <i class="fas fa-camera" style="font-size:19px;"></i> Take a Photo
-                                </button>
-                                <button type="button" class="upload-btn upload-btn-file" onclick="document.getElementById('fileInput').click()">
-                                    <i class="fas fa-folder-open"></i> Browse My Files
-                                </button>
+            <!-- RIGHT / OVERLAPPING CARD: UPLOAD FORM + NEED A HAND -->
+            <div class="hero-card-column" id="upload-form">
+                <div class="form-card" id="formCard">
+                    <!-- ACTIVE FORM VIEW -->
+                    <div id="formActiveView">
+                        <div class="form-header">
+                            <div class="form-title-row">
+                                <i class="fas fa-paperclip form-paperclip" aria-hidden="true"></i>
+                                <h2>Send your documents</h2>
                             </div>
-                            <input type="file" id="cameraInput" class="file-input" accept="image/*,.heic,.heif,image/heic,image/heif" capture="environment">
-                            <input type="file" id="fileInput" class="file-input" accept="image/*,.pdf,.doc,.docx,.png,.jpg,.jpeg,.gif,.bmp,.tiff,.heic,.heif,.webp,image/heic,image/heif" multiple>
+                            <p>Add your details and attach your files.</p>
                         </div>
-                        <div id="fileList" class="file-list"></div>
-                        <div id="addMoreContainer" style="display:none;">
-                            <button type="button" class="add-more-btn" onclick="document.getElementById('fileInput').click()">
-                                <i class="fas fa-plus-circle"></i> Add More Photos or Files
+
+                        <form id="docForm" onsubmit="return false;" novalidate>
+                            <div class="form-group">
+                                <label class="form-label" for="fullName">Your name <span class="required">*</span></label>
+                                <input type="text" id="fullName" class="form-input" placeholder="Enter your full name" required autocomplete="name">
+                                <div class="form-error" id="nameError">Please enter your full name</div>
+                            </div>
+
+                            <div class="form-group">
+                                <label class="form-label" for="email">Email address <span class="required">*</span></label>
+                                <input type="email" id="email" class="form-input" placeholder="Enter your email address" required autocomplete="email">
+                                <div class="form-error" id="emailError">Please enter a valid email address</div>
+                            </div>
+
+                            <!-- OPTIONAL DETAILS EXPANDER (keeps card compact on mobile while preserving guided photo checklists & notes) -->
+                            <details class="optional-drawer" id="optionalDrawer">
+                                <summary class="optional-summary">
+                                    <span class="optional-summary-text"><i class="fas fa-plus-circle" aria-hidden="true"></i> Add phone, doc type, or note <em>(optional)</em></span>
+                                    <i class="fas fa-chevron-down optional-chev" aria-hidden="true"></i>
+                                </summary>
+                                <div class="optional-body">
+                                    <div class="optional-grid">
+                                        <div class="form-group">
+                                            <label class="form-label" for="phone">Phone number</label>
+                                            <input type="tel" id="phone" class="form-input" placeholder="(336) 555-1234" autocomplete="tel">
+                                        </div>
+
+                                        <div class="form-group" id="docTypeGroup">
+                                            <label class="form-label" for="docType">What are you sending?</label>
+                                            <select id="docType" class="form-input">
+                                                <option value="" selected>General Document</option>
+                                                <option value="Auto Claim / Accident Photos">Auto Claim / Accident Photos</option>
+                                                <option value="Photo of Damage">Photo of Damage</option>
+                                                <option value="Tow Bill">Tow Bill / Towing Receipt</option>
+                                                <option value="Estimate / Repair Bill">Estimate / Repair Bill</option>
+                                                <option value="Letter or Notice">Letter or Notice I Received</option>
+                                                <option value="Declarations Page">Declarations Page / Current Policy</option>
+                                                <option value="Drivers License">Driver's License</option>
+                                                <option value="Vehicle Registration">Vehicle Registration</option>
+                                                <option value="Application / Form">Application or Form</option>
+                                                <option value="Proof of Prior Insurance">Proof of Prior Insurance</option>
+                                                <option value="Home Inspection Photos">Home Insurance Photos</option>
+                                                <option value="Other">Other Document</option>
+                                            </select>
+                                        </div>
+                                    </div>
+
+                                    <div class="form-group" style="margin-bottom:0;">
+                                        <label class="form-label" for="notes">Notes</label>
+                                        <textarea id="notes" class="form-input" placeholder="Anything else we should know? (e.g., policy or claim info)" rows="2"></textarea>
+                                    </div>
+                                </div>
+                            </details>
+
+                            <!-- DOCUMENT EXAMPLE HELPER (shown for Driver's License / Registration) -->
+                            <div class="doc-example" id="docExample" aria-live="polite">
+                                <div class="doc-example-header">
+                                    <i class="fas fa-circle-info"></i>
+                                    <span id="docExampleTitle">Example</span>
+                                </div>
+                                <div class="doc-example-body">
+                                    <img class="doc-example-img" id="docExampleImg" src="" alt="" loading="lazy" decoding="async" fetchpriority="low">
+                                    <div class="doc-example-copy">
+                                        <strong id="docExampleHeading">What to send</strong>
+                                        <span id="docExampleText"></span>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- CUSTOM AGENT REQUEST BANNER (deep-link support) -->
+                            <div class="custom-request-banner" id="customRequestBanner">
+                                <div class="custom-request-header">
+                                    <i class="fas fa-clipboard-list"></i>
+                                    <span class="crb-title">Your agent is requesting:</span>
+                                </div>
+                                <div class="custom-request-desc" id="customRequestDesc"></div>
+                                <div class="custom-request-ref" id="customRequestRef" style="display:none;">
+                                    <img id="customRequestRefImg" src="" alt="Reference image from your agent">
+                                    <div class="ref-caption"><i class="fas fa-info-circle" style="margin-right:3px;"></i> Reference image from your agent</div>
+                                </div>
+                            </div>
+
+                            <!-- UPLOAD ZONE -->
+                            <div class="form-group upload-group">
+                                <!-- STANDARD UNIFIED UPLOAD -->
+                                <div id="standardUploadArea">
+                                    <div class="upload-zone" id="uploadZone" role="button" tabindex="0" aria-controls="fileInput" aria-label="Choose files or take a photo. Photos, PDFs and Word documents up to 10 MB per file.">
+                                        <div class="upload-icon" id="uploadIcon" aria-hidden="true">
+                                            <i class="fas fa-arrow-up-from-bracket"></i>
+                                        </div>
+                                        <div class="upload-text-main" id="uploadTextMain" role="status" aria-live="polite">Choose files or take a photo</div>
+                                        <div class="upload-text-sub">Photos, PDFs &amp; Word documents &middot; 10 MB per file</div>
+                                        <div class="upload-quick-actions" id="uploadQuickActions">
+                                            <button type="button" class="upload-pill-btn" onclick="event.stopPropagation(); document.getElementById('fileInput').click();">
+                                                <i class="far fa-folder-open" aria-hidden="true"></i> Browse Files
+                                            </button>
+                                            <button type="button" class="upload-pill-btn upload-pill-camera" onclick="event.stopPropagation(); openCamera('cameraInput');">
+                                                <i class="fas fa-camera" aria-hidden="true"></i> Camera
+                                            </button>
+                                        </div>
+                                        <input type="file" id="cameraInput" class="file-input" accept="image/*,.heic,.heif,image/heic,image/heif" capture="environment">
+                                        <input type="file" id="fileInput" class="file-input" accept="image/*,.pdf,.doc,.docx,.png,.jpg,.jpeg,.gif,.bmp,.tiff,.heic,.heif,.webp,image/heic,image/heif" multiple>
+                                    </div>
+                                    <div id="fileList" class="file-list"></div>
+                                    <div id="addMoreContainer" style="display:none;">
+                                        <button type="button" class="add-more-btn" onclick="document.getElementById('fileInput').click()">
+                                            <i class="fas fa-plus-circle"></i> Add More Photos or Files
+                                        </button>
+                                    </div>
+                                </div>
+
+                                <!-- PHOTO INSPECTION GRID (shown automatically for Home Inspection / Auto Claim deep links or selection) -->
+                                <div id="photoInspectionArea" style="display:none;">
+                                    <div class="photo-mode-banner">
+                                        <div class="photo-mode-icon"><i class="fas fa-camera-retro"></i></div>
+                                        <div class="photo-mode-text">
+                                            <h3 id="photoModeTitle">Home Insurance Photos Needed</h3>
+                                            <p id="photoModeSubtitle">Use the example photos as a guide. Tap the camera button on each card to snap your photo.</p>
+                                        </div>
+                                    </div>
+
+                                    <div class="photo-progress-bar">
+                                        <div class="photo-progress-header">
+                                            <div class="photo-progress-label">Photos Selected</div>
+                                            <div class="photo-progress-count" id="progressCount" role="status" aria-live="polite">0 of 0</div>
+                                        </div>
+                                        <div class="photo-progress-track">
+                                            <div class="photo-progress-fill" id="progressFill" style="width:0%"></div>
+                                        </div>
+                                    </div>
+
+                                    <div class="photo-grid" id="photoGrid"></div>
+                                </div>
+
+                                <div class="form-error" id="fileError">Please attach at least one photo or document</div>
+                            </div>
+
+                            <button type="button" class="submit-btn" id="submitBtn" onclick="handleSubmit()">
+                                <span>Send Documents</span>
+                                <span aria-hidden="true">&rarr;</span>
                             </button>
-                        </div>
+
+                            <!-- ZERO-FIELD SMS / PERSONAL UPLOAD LINK OPTION -->
+                            <div class="sms-fast-lane">
+                                <div class="sms-divider"><span>or skip the form &amp; text us</span></div>
+                                <a href="sms:+13368279065" class="sms-direct-btn" id="smsDirectBtn">
+                                    <i class="fas fa-comment-sms" aria-hidden="true"></i>
+                                    <span>Text Photos or Docs &middot; (336) 827-9065</span>
+                                </a>
+                                <p class="submit-reassure">
+                                    <i class="fas fa-link" aria-hidden="true"></i>
+                                    Already a client? Your permanent upload link is also on your Digital ID Card &amp; in our texts.
+                                </p>
+                            </div>
+                        </form>
                     </div>
 
-                    <!-- PHOTO INSPECTION GRID (shown only in photo mode) -->
-                    <div id="photoInspectionArea" style="display:none;">
-                        <!-- Banner -->
-                        <div class="photo-mode-banner">
-                            <div class="photo-mode-icon"><i class="fas fa-camera-retro"></i></div>
-                            <div class="photo-mode-text">
-                                <h3 id="photoModeTitle">Home Insurance Photos Needed</h3>
-                                <p id="photoModeSubtitle">Use the example photos as a guide. Tap the camera button on each card to snap your photo.</p>
-                            </div>
-                        </div>
-
-                        <!-- Progress bar -->
-                        <div class="photo-progress-bar">
-                            <div class="photo-progress-header">
-                                <div class="photo-progress-label">Photos Selected</div>
-                                <div class="photo-progress-count" id="progressCount" role="status" aria-live="polite">0 of 0</div>
-                            </div>
-                            <div class="photo-progress-track">
-                                <div class="photo-progress-fill" id="progressFill" style="width:0%"></div>
-                            </div>
-                        </div>
-
-                        <!-- Cards injected here by JS -->
-                        <div class="photo-grid" id="photoGrid"></div>
+                    <!-- SENDING VIEW (renders right inside the hero card) -->
+                    <div class="sending-section" id="sendingSection">
+                        <div class="sending-spinner"></div>
+                        <h2>Sending Your Documents...</h2>
+                        <p id="uploadStatus" role="status" aria-live="polite">Preparing your files...</p>
+                        <progress id="uploadProgress" max="1" value="0" aria-label="File preparation progress"></progress>
+                        <p>We&rsquo;re securely uploading your files to our local team.<br>This may take a moment depending on file size.</p>
+                        <div class="sending-warning"><i class="fas fa-exclamation-triangle"></i> Please keep this page open until sending finishes.</div>
                     </div>
 
-                    <div class="form-error" id="fileError">Please attach at least one file</div>
+                    <!-- SUCCESS VIEW (renders right inside the hero card) -->
+                    <div class="success-section" id="successSection">
+                        <div class="success-check"><i class="fas fa-check"></i></div>
+                        <h2>Upload Request Sent</h2>
+                        <p>Thank you. Your upload request has been sent. Check your email to confirm your documents were received.</p>
+                        <div class="confirmation-box">
+                            <div class="confirmation-label">Your Upload Reference</div>
+                            <div class="confirmation-number" id="confirmationDisplay">&mdash;</div>
+                            <div class="confirmation-tip">Save this number for your records</div>
+                        </div>
+                        <p>If no confirmation arrives, contact us at <a href="tel:3368351993">(336) 835-1993</a> with your upload reference.</p>
+                        <div class="email-note"><i class="fas fa-envelope-circle-check"></i> Look for a confirmation email, including in spam or junk.</div>
+                        <div class="success-actions">
+                            <button type="button" class="success-btn success-btn-primary" onclick="resetForm()"><i class="fas fa-plus"></i> Send More Documents</button>
+                            <a href="tel:3368351993" class="success-btn success-btn-secondary"><i class="fas fa-phone"></i> Call Us: (336) 835-1993</a>
+                            <a href="https://www.billlayneinsurance.com" class="success-btn success-btn-secondary"><i class="fas fa-globe"></i> Visit Our Website</a>
+                        </div>
+                    </div>
                 </div>
 
-                <button type="button" class="submit-btn" id="submitBtn" onclick="handleSubmit()">
-                    <span class="shine"></span>
-                    <i class="fas fa-lock"></i> Send My Documents
+                <!-- COMPACT "NEED A HAND?" BAR (matches mobile mockup + Call Us / Text Us) -->
+                <aside class="need-hand-card" id="helpSection" aria-label="Need assistance">
+                    <div class="need-hand-left">
+                        <span class="need-hand-icon" aria-hidden="true"><i class="far fa-circle-question"></i></span>
+                        <div class="need-hand-copy">
+                            <strong>Need a hand?</strong>
+                            <span>Mon&ndash;Fri 9am&ndash;5pm &middot; Elkin, NC</span>
+                        </div>
+                    </div>
+                    <div class="need-hand-actions">
+                        <a href="sms:+13368279065" class="need-hand-text" aria-label="Text Us at (336) 827-9065">
+                            <i class="fas fa-comment-sms" aria-hidden="true"></i>
+                            <span>Text Us</span>
+                        </a>
+                        <a href="tel:3368351993" class="need-hand-call" aria-label="Call Us at (336) 835-1993">
+                            <i class="fas fa-phone" aria-hidden="true"></i>
+                            <span>Call Us<span class="call-num-wide"> (336) 835-1993</span></span>
+                        </a>
+                    </div>
+                </aside>
+            </div>
+        </div>
+    </section>
+
+    <!-- ======= SUPPORTING SECTIONS BELOW THE FOLD ======= -->
+    <main class="below-fold">
+        <!-- TRUST BAR -->
+        <div class="trust-bar" id="trustBar">
+            <div class="trust-items">
+                <div class="trust-item">
+                    <i class="fas fa-lock ti-lock" aria-hidden="true"></i>
+                    <div class="ti-text">
+                        <strong>Encrypted Connection</strong>
+                        <small>Files are encrypted in transit over HTTPS.</small>
+                    </div>
+                </div>
+                <div class="trust-item">
+                    <i class="fas fa-shield-halved ti-shield" aria-hidden="true"></i>
+                    <div class="ti-text">
+                        <strong>Direct to Our Local Team</strong>
+                        <small>Delivered straight to Bill Layne Insurance in Elkin, NC.</small>
+                    </div>
+                </div>
+                <div class="trust-item">
+                    <i class="fas fa-envelope-circle-check ti-clock" aria-hidden="true"></i>
+                    <div class="ti-text">
+                        <strong>Email Confirmation</strong>
+                        <small>Get a confirmation number in your inbox right away.</small>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- HOW IT WORKS (3 STEPS) -->
+        <section class="steps-section" id="stepsSection">
+            <div class="section-label">How It Works</div>
+            <h2 class="steps-title">Easy as 1, 2, 3</h2>
+            <div class="steps-row">
+                <div class="step-card step-1">
+                    <div class="step-icon"><i class="fas fa-user"></i><span class="step-num-badge">1</span></div>
+                    <div>
+                        <div class="step-num">Step One</div>
+                        <div class="step-label">Enter Your Name &amp; Email</div>
+                        <div class="step-copy">Just your name and email so we can match your files and send your confirmation receipt.</div>
+                    </div>
+                </div>
+                <div class="step-card step-2">
+                    <div class="step-icon"><i class="fas fa-camera"></i><span class="step-num-badge">2</span></div>
+                    <div>
+                        <div class="step-num">Step Two</div>
+                        <div class="step-label">Choose Files or Snap a Photo</div>
+                        <div class="step-copy">Tap the upload box to snap a picture with your phone camera or pick PDFs and photos from your device.</div>
+                    </div>
+                </div>
+                <div class="step-card step-3">
+                    <div class="step-icon"><i class="fas fa-paper-plane"></i><span class="step-num-badge">3</span></div>
+                    <div>
+                        <div class="step-num">Step Three</div>
+                        <div class="step-label">Tap Send Documents</div>
+                        <div class="step-copy">We&rsquo;ll take it from here! Check your inbox for your confirmation reference number.</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- WHAT YOU CAN SEND (Interactive quick-select tiles) -->
+        <section class="send-types" id="whatYouCanSend" aria-label="Documents you can send">
+            <div class="section-label">Accepted Documents</div>
+            <h2 class="send-types-heading">What You Can Send</h2>
+            <p class="send-types-sub">Tap any item below to jump straight to the uploader.</p>
+            <div class="send-type-grid">
+                <button type="button" class="send-type" onclick="quickSelectDocType('Drivers License')">
+                    <span class="send-type-ic st-blue"><i class="fas fa-id-card"></i></span>
+                    <span>ID &amp; Licenses</span>
                 </button>
-                <p class="submit-reassure"><i class="fas fa-lock"></i> Files are sent over an encrypted connection. Check your email for delivery confirmation.</p>
-
-            </form>
-        </div>
-    </section>
-
-    <!-- SENDING -->
-    <section class="sending-section" id="sendingSection">
-        <div class="sending-spinner"></div>
-        <h2>Sending Your Documents...</h2>
-        <p id="uploadStatus" role="status" aria-live="polite">Preparing your files...</p>
-        <progress id="uploadProgress" max="1" value="0" aria-label="File preparation progress"></progress>
-        <p>We're securely uploading your files to our team.<br>This may take a moment depending on file size.</p>
-        <div class="sending-warning"><i class="fas fa-exclamation-triangle"></i> Please keep this page open until sending finishes.</div>
-    </section>
-
-    <!-- SUCCESS -->
-    <section class="success-section" id="successSection">
-        <div class="success-check"><i class="fas fa-check"></i></div>
-        <h2>Upload Request Sent</h2>
-        <p>Thank you. Your upload request has been sent. Check your email to confirm your documents were received.</p>
-        <div class="confirmation-box">
-            <div class="confirmation-label">Your Upload Reference</div>
-            <div class="confirmation-number" id="confirmationDisplay">—</div>
-            <div class="confirmation-tip">Save this number for your records</div>
-        </div>
-        <p>If no confirmation arrives, contact us at <a href="tel:3368351993">(336) 835-1993</a> with your upload reference.</p>
-        <div class="email-note"><i class="fas fa-envelope-circle-check"></i> Look for a confirmation email, including in spam or junk.</div>
-        <p style="font-size:16px;color:var(--gray-500);">Our team will review your documents and reach out if anything else is needed.</p>
-        <div class="success-actions">
-            <button class="success-btn success-btn-primary" onclick="resetForm()"><i class="fas fa-plus"></i> Send More Documents</button>
-            <a href="tel:3368351993" class="success-btn success-btn-secondary"><i class="fas fa-phone-alt"></i> Call Us: (336) 835-1993</a>
-            <a href="https://www.billlayneinsurance.com" class="success-btn success-btn-secondary"><i class="fas fa-globe"></i> Visit Our Website</a>
-        </div>
-    </section>
-
-    <!-- HELP -->
-    <section class="help-section" id="helpSection">
-        <div class="help-card">
-            <h3><i class="fas fa-headset" style="color:var(--blue);margin-right:8px;"></i> We're Here to Help</h3>
-            <p>Need assistance? Our team is happy to help get your documents to the right place.</p>
-            <div class="help-actions">
-                <a href="tel:3368351993" class="help-btn help-btn-call"><i class="fas fa-phone-alt" style="font-size:19px;"></i> Call (336) 835-1993</a>
-                <a href="mailto:docs@billlayneinsurance.com" class="help-btn help-btn-email"><i class="fas fa-envelope"></i> Email Us</a>
-                <a href="sms:+13368279065" class="help-btn help-btn-messenger"><i class="fas fa-comment-dots"></i> Text Us</a>
+                <button type="button" class="send-type" onclick="quickSelectDocType('Home Inspection Photos')">
+                    <span class="send-type-ic st-purple"><i class="fas fa-house-chimney"></i></span>
+                    <span>Home Photos</span>
+                </button>
+                <button type="button" class="send-type" onclick="quickSelectDocType('Estimate / Repair Bill')">
+                    <span class="send-type-ic st-gold"><i class="fas fa-calculator"></i></span>
+                    <span>Estimates</span>
+                </button>
+                <button type="button" class="send-type" onclick="quickSelectDocType('Letter or Notice')">
+                    <span class="send-type-ic st-teal"><i class="fas fa-envelope-open-text"></i></span>
+                    <span>Letters &amp; Notices</span>
+                </button>
+                <button type="button" class="send-type" onclick="quickSelectDocType('Declarations Page')">
+                    <span class="send-type-ic st-green"><i class="fas fa-shield-halved"></i></span>
+                    <span>Policy Dec Pages</span>
+                </button>
+                <button type="button" class="send-type" onclick="quickSelectDocType('Auto Claim / Accident Photos')">
+                    <span class="send-type-ic st-indigo"><i class="fas fa-car-burst"></i></span>
+                    <span>Claim Photos</span>
+                </button>
+                <button type="button" class="send-type" onclick="quickSelectDocType('Tow Bill')">
+                    <span class="send-type-ic st-red"><i class="fas fa-receipt"></i></span>
+                    <span>Tow &amp; Receipts</span>
+                </button>
+                <button type="button" class="send-type" onclick="quickSelectDocType('Other')">
+                    <span class="send-type-ic st-slate"><i class="fas fa-ellipsis"></i></span>
+                    <span>Anything Else</span>
+                </button>
             </div>
-            <div class="help-hours"><i class="fas fa-clock" style="margin-right:4px;"></i> Mon-Fri: 9am - 5pm</div>
-            <div class="security-note">
-                <i class="fas fa-lock"></i>
-                <div><strong>What Happens Next</strong><span>Our team receives your documents for review. Look for a confirmation email after sending.</span></div>
+        </section>
+
+        <!-- FAQ -->
+        <section class="faq-section" id="faqSection" aria-label="Common questions">
+            <div class="section-label">Common Questions</div>
+            <h2 class="faq-title">Good to Know</h2>
+            <div class="faq-list">
+                <details class="faq-item">
+                    <summary><span class="faq-q"><i class="fas fa-shield-halved"></i> Is my upload secure?</span><i class="fas fa-chevron-down faq-chev"></i></summary>
+                    <div class="faq-answer">Yes. This page uses HTTPS encryption in transit and stores uploads directly in our agency&rsquo;s Google workspace for our local team to review.</div>
+                </details>
+                <details class="faq-item">
+                    <summary><span class="faq-q"><i class="fas fa-file-lines"></i> What file types can I send?</span><i class="fas fa-chevron-down faq-chev"></i></summary>
+                    <div class="faq-answer">Phone photos (JPG, PNG, Apple HEIC/HEIF), PDFs, and Word documents all work great. You can attach multiple files at once, up to 10&nbsp;MB per file.</div>
+                </details>
+                <details class="faq-item">
+                    <summary><span class="faq-q"><i class="fas fa-camera"></i> Do I need a scanner?</span><i class="fas fa-chevron-down faq-chev"></i></summary>
+                    <div class="faq-answer">No scanner needed! Tap <strong>Choose files or take a photo</strong> (or the <strong>Camera</strong> button) and snap a clear picture on a flat, well-lit surface.</div>
+                </details>
+                <details class="faq-item">
+                    <summary><span class="faq-q"><i class="fas fa-comment-sms"></i> Can I just text my photos or use my personal upload link?</span><i class="fas fa-chevron-down faq-chev"></i></summary>
+                    <div class="faq-answer">Yes! Tap <a href="sms:+13368279065">Text Photos or Docs &middot; (336)&nbsp;827-9065</a> to text photos straight into your customer thread. If you&rsquo;re a current client, you also have a permanent personal upload link (<code>docs.billlayneinsurance.com/u/...</code>) built right into your Digital Insurance Card and text messages from our office &mdash; or text us anytime and we&rsquo;ll send your personal link right over. (Please never text payment card or bank account numbers.)</div>
+                </details>
+                <details class="faq-item">
+                    <summary><span class="faq-q"><i class="fas fa-headset"></i> Need help? Call, text, or email us.</span><i class="fas fa-chevron-down faq-chev"></i></summary>
+                    <div class="faq-answer">Call Us at <a href="tel:3368351993">(336)&nbsp;835-1993</a>, Text Us at <a href="sms:+13368279065">(336)&nbsp;827-9065</a>, or email <a href="mailto:docs@billlayneinsurance.com">docs@billlayneinsurance.com</a> Monday&ndash;Friday, 9am&ndash;5pm.</div>
+                </details>
             </div>
-        </div>
-    </section>
+        </section>
     </main>
 
-    <!-- TRUST BAR -->
-    <div class="trust-bar" id="trustBar">
-        <div class="trust-items">
-            <div class="trust-item"><i class="fas fa-lock ti-lock"></i><div class="ti-text"><strong>Encrypted Connection</strong><small>Files are encrypted in transit using HTTPS.</small></div></div>
-            <div class="trust-item"><i class="fas fa-shield-halved ti-shield"></i><div class="ti-text"><strong>Direct to Our Team</strong><small>Delivered for Bill Layne Insurance to review.</small></div></div>
-            <div class="trust-item"><i class="fas fa-clock ti-clock"></i><div class="ti-text"><strong>Email Confirmation</strong><small>Check your inbox after sending.</small></div></div>
-        </div>
-    </div>
-
-    <!-- STEPS -->
-    <section class="steps-section" id="stepsSection">
-        <div class="section-label">How It Works</div>
-        <h2 class="steps-title">It's Easy - Just 3 Steps</h2>
-        <div class="steps-row">
-            <div class="step-card step-1"><div class="step-icon"><i class="fas fa-user"></i><span class="step-num-badge">1</span></div><div><div class="step-num">Step One</div><div class="step-label">Tell Us Who You Are</div><div class="step-copy">Just your name and email so we know exactly where your documents should go.</div></div></div>
-            <div class="step-card step-2"><div class="step-icon"><i class="fas fa-camera"></i><span class="step-num-badge">2</span></div><div><div class="step-num">Step Two</div><div class="step-label">Snap or Upload</div><div class="step-copy">Take a photo or pick files right from your phone — photos and PDFs both work great.</div></div></div>
-            <div class="step-card step-3"><div class="step-icon"><i class="fas fa-check"></i><span class="step-num-badge">3</span></div><div><div class="step-num">Step Three</div><div class="step-label">You're Done!</div><div class="step-copy">Tap Send My Documents, then check your inbox for the delivery confirmation.</div></div></div>
-        </div>
-    </section>
-
-    <section class="send-types" aria-label="Documents you can send">
-        <h2 class="send-types-title">What You Can Send</h2>
-        <div class="send-type-grid">
-            <div class="send-type"><span class="send-type-ic st-blue"><i class="fas fa-id-card"></i></span><span>ID Cards</span></div>
-            <div class="send-type"><span class="send-type-ic st-purple"><i class="fas fa-camera"></i></span><span>Photos</span></div>
-            <div class="send-type"><span class="send-type-ic st-gold"><i class="fas fa-calculator"></i></span><span>Estimates</span></div>
-            <div class="send-type"><span class="send-type-ic st-teal"><i class="fas fa-envelope"></i></span><span>Letters</span></div>
-            <div class="send-type"><span class="send-type-ic st-green"><i class="fas fa-shield-halved"></i></span><span>Policy Docs</span></div>
-            <div class="send-type"><span class="send-type-ic st-indigo"><i class="fas fa-clipboard-list"></i></span><span>Claim Forms</span></div>
-            <div class="send-type"><span class="send-type-ic st-red"><i class="fas fa-receipt"></i></span><span>Receipts</span></div>
-            <div class="send-type"><span class="send-type-ic st-slate"><i class="fas fa-ellipsis"></i></span><span>And More</span></div>
-        </div>
-    </section>
-
-    <!-- FAQ -->
-    <section class="faq-section" aria-label="Common questions">
-        <div class="section-label">Common Questions</div>
-        <h2 class="faq-title">Good to Know</h2>
-        <div class="faq-list">
-            <details class="faq-item">
-                <summary><span class="faq-q"><i class="fas fa-shield-halved"></i> Is my upload secure?</span><i class="fas fa-chevron-down faq-chev"></i></summary>
-                <div class="faq-answer">This page uses HTTPS to encrypt files in transit. We use Google services to store uploads and deliver email notifications for our team to review.</div>
-            </details>
-            <details class="faq-item">
-                <summary><span class="faq-q"><i class="fas fa-file-lines"></i> What file types can I send?</span><i class="fas fa-chevron-down faq-chev"></i></summary>
-                <div class="faq-answer">Photos straight from your phone (JPG, PNG, HEIC), PDFs, and Word documents all work great. You can attach several files at once, up to 10&nbsp;MB each.</div>
-            </details>
-            <details class="faq-item">
-                <summary><span class="faq-q"><i class="fas fa-camera"></i> Do I need a scanner?</span><i class="fas fa-chevron-down faq-chev"></i></summary>
-                <div class="faq-answer">No scanner needed. Just tap <strong>Take a Photo</strong> and snap a clear picture of your document — a phone photo is all we need.</div>
-            </details>
-            <details class="faq-item">
-                <summary><span class="faq-q"><i class="fas fa-clock"></i> How soon will you respond?</span><i class="fas fa-chevron-down faq-chev"></i></summary>
-                <div class="faq-answer">We review uploads quickly and reach out if we need anything else — most requests are handled within one business day.</div>
-            </details>
-            <details class="faq-item">
-                <summary><span class="faq-q"><i class="fas fa-headset"></i> Need help? Call or text us.</span><i class="fas fa-chevron-down faq-chev"></i></summary>
-                <div class="faq-answer">Our team is happy to walk you through it. Call or text <a href="tel:3368351993">(336)&nbsp;835-1993</a> Monday–Friday, 9am–5pm.</div>
-            </details>
-        </div>
-    </section>
-
+    <!-- FOOTER CTA -->
     <section class="footer-cta">
         <div class="footer-cta-inner">
             <div>
-                <h2>We're here to protect what matters most.</h2>
-                <p>Send your documents securely and we'll take it from there.</p>
+                <h2>Ready to send your files?</h2>
+                <p>Scroll back up and attach your documents in seconds.</p>
             </div>
-            <a href="#upload-form"><i class="fas fa-arrow-up-from-bracket"></i> Start Upload Now</a>
+            <a href="#upload-form"><i class="fas fa-arrow-up-from-bracket"></i> Back to Upload Box</a>
         </div>
     </section>
 
@@ -684,7 +459,7 @@
             <div>
                 <img src="assets/bill-layne-logo.png" alt="Bill Layne Insurance" class="footer-logo">
                 <div class="footer-name">Bill Layne Insurance Agency</div>
-                <div class="footer-info">Local service. Trusted protection.<br>We're here for you.</div>
+                <div class="footer-info">Local service. Trusted protection.<br>Serving Elkin &amp; all of North Carolina since 2005.</div>
                 <div class="footer-social">
                     <a href="https://www.facebook.com/dollarbillagency" target="_blank" rel="noopener" aria-label="Bill Layne Insurance on Facebook"><i class="fab fa-facebook-f"></i></a>
                     <a href="https://m.me/dollarbillagency" target="_blank" rel="noopener" aria-label="Message us on Messenger"><i class="fab fa-facebook-messenger"></i></a>
@@ -694,15 +469,16 @@
             <div>
                 <div class="footer-name">Contact</div>
                 <div class="footer-info">
-                    <a href="tel:3368351993">(336) 835-1993</a><br>
-                    <a href="mailto:Save@BillLayneInsurance.com">Save@BillLayneInsurance.com</a><br>
+                    Call: <a href="tel:3368351993">(336) 835-1993</a><br>
+                    Text: <a href="sms:+13368279065">(336) 827-9065</a><br>
+                    Email: <a href="mailto:docs@billlayneinsurance.com">docs@billlayneinsurance.com</a><br>
                     1283 N Bridge St, Elkin, NC 28621
                 </div>
             </div>
             <div>
                 <div class="footer-name">Hours</div>
                 <div class="footer-info">
-                    Mon-Fri: 9am - 5pm<br>
+                    Mon&ndash;Fri: 9am &ndash; 5pm<br>
                     Saturday: By appointment<br>
                     <a href="https://www.billlayneinsurance.com">BillLayneInsurance.com</a>
                 </div>
@@ -711,26 +487,43 @@
         <div class="footer-copy">&copy; 2026 Bill Layne Insurance Agency</div>
     </footer>
 
-
-    <!-- MOBILE DOCK -->
-    <div class="mobile-dock" id="mobileDock">
-        <div class="dock-inner">
-            <a href="tel:3368351993" class="dock-btn dock-call"><i class="fas fa-phone-alt"></i> Call</a>
-            <button type="button" class="dock-btn dock-upload" id="dockUpload" onclick="dockUploadAction()"><i class="fas fa-cloud-arrow-up"></i> Send Photos</button>
-            <a href="https://billlayneinsurance.com/get-quote" class="dock-btn dock-quote"><i class="fas fa-file-alt"></i> Quote</a>
-        </div>
-    </div>
-
     <script>
     // =============================================
     // GOOGLE SCRIPT URL
-    // Replace this with the current Apps Script web app /exec URL after each redeploy.
     // =============================================
     const GOOGLE_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbxPiWW8Oo4U2OkTp6Ut38B06JaPVHuH4TnHHZeV6PWOv1kbz-AoYw2VV2qxTqGfU0UI/exec';
 
     // =============================================
+    // QUICK MENU TOGGLE
+    // =============================================
+    const menuToggleBtn = document.getElementById('menuToggleBtn');
+    const quickMenu = document.getElementById('quickMenu');
+
+    function closeQuickMenu() {
+        if (!quickMenu || !menuToggleBtn) return;
+        quickMenu.hidden = true;
+        menuToggleBtn.setAttribute('aria-expanded', 'false');
+    }
+
+    if (menuToggleBtn && quickMenu) {
+        menuToggleBtn.addEventListener('click', function(e) {
+            e.stopPropagation();
+            const isOpen = !quickMenu.hidden;
+            quickMenu.hidden = isOpen;
+            menuToggleBtn.setAttribute('aria-expanded', String(!isOpen));
+        });
+        document.addEventListener('click', function(e) {
+            if (!quickMenu.hidden && !quickMenu.contains(e.target) && e.target !== menuToggleBtn) {
+                closeQuickMenu();
+            }
+        });
+        document.addEventListener('keydown', function(e) {
+            if (e.key === 'Escape') closeQuickMenu();
+        });
+    }
+
+    // =============================================
     // PHOTO TYPE DEFINITIONS
-    // Each key matches the URL param value
     // =============================================
     const PHOTO_TYPES = {
         'damage': {
@@ -838,13 +631,12 @@
         }
     };
 
-    // Default photo sets by request type
     const CLAIM_PHOTO_KEYS = ['exchange_slip','your_vehicle_damage','other_damage','additional_damage_photos'];
     const HOME_PHOTO_KEYS = Object.keys(PHOTO_TYPES).filter(function(key){
         return ['damage','exchange_slip','your_vehicle_damage','other_damage','additional_damage_photos'].indexOf(key) === -1;
     });
-    const DAMAGE_PHOTO_KEYS = ['damage'];
     const ALL_PHOTO_KEYS = HOME_PHOTO_KEYS;
+
     const DOC_EXAMPLES = {
         'Drivers License': {
             title: "Driver's License Example",
@@ -865,10 +657,10 @@
     // =============================================
     // STATE
     // =============================================
-    let selectedFiles = [];          // For standard uploads
-    let photoFiles = {};             // { photoKey: File } for photo mode
+    let selectedFiles = [];
+    let photoFiles = {};
     let photoMode = false;
-    let requiredPhotoKeys = [];      // Which photo cards to show
+    let requiredPhotoKeys = [];
     const MAX_FILE_SIZE = 10 * 1024 * 1024;
 
     function slugifyPhotoLabel(label) {
@@ -933,8 +725,20 @@
         panel.classList.add('active');
     }
 
+    function quickSelectDocType(docValue) {
+        var docSelect = document.getElementById('docType');
+        var drawer = document.getElementById('optionalDrawer');
+        if (drawer) drawer.open = true;
+        if (docSelect) {
+            docSelect.value = docValue;
+            docSelect.dispatchEvent(new Event('change'));
+        }
+        var target = document.getElementById('upload-form');
+        if (target) target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+
     // =============================================
-    // PHONE FORMATTING
+    // PHONE FORMATTING & INPUT ERROR CLEARING
     // =============================================
     document.getElementById('phone').addEventListener('input', function(e) {
         var x = e.target.value.replace(/\D/g,'').match(/(\d{0,3})(\d{0,3})(\d{0,4})/);
@@ -948,9 +752,6 @@
         });
     });
 
-    // =============================================
-    // CAMERA OPEN
-    // =============================================
     function openCamera(inputId) {
         document.getElementById(inputId).click();
     }
@@ -965,13 +766,15 @@
     uploadZone.addEventListener('dragover', function(e){ e.preventDefault(); uploadZone.classList.add('dragover'); });
     uploadZone.addEventListener('dragleave', function(){ uploadZone.classList.remove('dragover'); });
     uploadZone.addEventListener('drop', function(e){ e.preventDefault(); uploadZone.classList.remove('dragover'); addFiles(e.dataTransfer.files); });
-    // Tapping the zone background (not on a button) opens camera on mobile, file picker on desktop
     uploadZone.addEventListener('click', function(e){
-        if (e.target.closest('.upload-btn') || e.target.closest('.file-input')) return; // let button clicks pass through
-        if ('ontouchstart' in window || navigator.maxTouchPoints > 0) {
-            cameraInput.click(); // mobile → open camera
-        } else {
-            fileInput.click(); // desktop → file picker
+        if (e.target.closest('.upload-pill-btn') || e.target.closest('.file-input')) return;
+        // Native fileInput without capture lets iOS/Android offer Camera + Photo Library + Files in one sheet
+        fileInput.click();
+    });
+    uploadZone.addEventListener('keydown', function(e){
+        if (e.key === 'Enter' || e.key === ' ') {
+            e.preventDefault();
+            fileInput.click();
         }
     });
     fileInput.addEventListener('change', function(e){ addFiles(e.target.files); });
@@ -1023,12 +826,12 @@
         if (selectedFiles.length > 0) {
             zone.classList.add('has-files');
             icon.innerHTML = '<i class="fas fa-check"></i>';
-            mainText.textContent = selectedFiles.length + ' file' + (selectedFiles.length > 1 ? 's' : '') + ' selected — not sent yet';
+            mainText.textContent = selectedFiles.length + ' file' + (selectedFiles.length > 1 ? 's' : '') + ' ready to send';
             addMore.style.display = 'block';
         } else {
             zone.classList.remove('has-files');
-            icon.innerHTML = '<i class="fas fa-cloud-arrow-up"></i>';
-            mainText.textContent = 'Tap to add your files';
+            icon.innerHTML = '<i class="fas fa-arrow-up-from-bracket"></i>';
+            mainText.textContent = 'Choose files or take a photo';
             addMore.style.display = 'none';
         }
         list.innerHTML = selectedFiles.map(function(f, i) {
@@ -1170,7 +973,6 @@
         files = files.filter(Boolean);
         if (!files.length) return;
 
-        // Update card styling
         card.classList.add('uploaded');
         card.classList.remove('required-missing');
         badge.className = 'status-badge done';
@@ -1182,10 +984,10 @@
                 '<div style="width:100%;display:flex;flex-direction:column;gap:6px;">' +
                     files.map(function(file, index){
                         var iconClass = isImageFile(file) ? 'fa-image' : (file.type === 'application/pdf' ? 'fa-file-pdf' : 'fa-file');
-                        var note = isHeicFile(file) ? '<div style="font-size:10px;color:var(--gray-400);">Apple HEIC image - ready to upload</div>' : '<div style="font-size:10px;color:var(--gray-400);">' + formatSize(file.size) + '</div>';
+                        var note = isHeicFile(file) ? '<div style="font-size:11px;color:var(--gray-500);">Apple HEIC image - ready</div>' : '<div style="font-size:11px;color:var(--gray-500);">' + formatSize(file.size) + '</div>';
                         return '<div class="file-item" style="padding:7px;margin:0;">' +
                             '<div class="file-item-icon img" style="width:32px;height:32px;font-size:13px;"><i class="fas ' + iconClass + '"></i></div>' +
-                            '<div class="file-item-info"><div class="file-item-name" style="font-size:11px;">' + escHtml(file.name) + '</div>' + note + '</div>' +
+                            '<div class="file-item-info"><div class="file-item-name" style="font-size:12px;">' + escHtml(file.name) + '</div>' + note + '</div>' +
                             '<button type="button" class="file-item-remove" onclick="removePhotoFile(\''+key+'\','+index+')" aria-label="Remove file"><i class="fas fa-xmark"></i></button>' +
                         '</div>';
                     }).join('') +
@@ -1199,7 +1001,6 @@
         }
 
         var file = files[0];
-        // Show preview in slot when the browser can display it.
         if (isPreviewableImageFile(file)) {
             var reader = new FileReader();
             reader.onload = function(e) {
@@ -1226,8 +1027,8 @@
                 '<div class="photo-check"><i class="fas fa-check"></i></div>' +
                 '<div style="text-align:center;">' +
                     '<i class="fas '+fileIcon+'" style="font-size:36px;color:'+fileColor+';margin-bottom:8px;display:block;"></i>' +
-                    '<div style="font-size:11px;color:var(--gray-600);font-weight:600;">' + escHtml(file.name) + '</div>' +
-                    '<div style="font-size:10px;color:var(--gray-400);">' + escHtml(fileNote) + '</div>' +
+                    '<div style="font-size:12px;color:var(--gray-700);font-weight:600;">' + escHtml(file.name) + '</div>' +
+                    '<div style="font-size:11px;color:var(--gray-500);">' + escHtml(fileNote) + '</div>' +
                 '</div>' +
                 '<button type="button" class="slot-btn slot-btn-file" style="margin-top:8px;" onclick="triggerPhotoFilePicker(\''+key+'\')">' +
                     '<i class="fas fa-redo"></i> Replace' +
@@ -1291,35 +1092,48 @@
         } else if (this.value === 'Auto Claim / Accident Photos') {
             enterPhotoMode(CLAIM_PHOTO_KEYS);
         } else {
-            // Everything else (incl. Photo of Damage) uses the standard
-            // multi-file upload — better for snapping several damage angles.
             if (photoMode) exitPhotoMode();
         }
     });
 
     // =============================================
-    // URL PARAMS AUTO-FILL
+    // URL PARAMS AUTO-FILL (Deep-link support)
     // =============================================
     (function() {
         var params = new URLSearchParams(window.location.search);
+        // If passed a personal SMS Command Center upload token (?u=<24-hex>), route directly to their permanent upload page
+        if (params.has('u')) {
+            var uToken = String(params.get('u') || '').trim();
+            if (/^[a-f0-9]{24}$/i.test(uToken)) {
+                var langParam = params.get('lang') === 'es' ? '?lang=es' : '';
+                window.location.replace('https://docs.billlayneinsurance.com/u/' + uToken.toLowerCase() + langParam);
+                return;
+            }
+        }
         var customPhotoKeys = getCustomPhotoKeysFromParams(params);
+        var optionalDrawer = document.getElementById('optionalDrawer');
+
         if (params.has('name'))  document.getElementById('fullName').value = params.get('name');
         if (params.has('email')) document.getElementById('email').value    = params.get('email');
-        if (params.has('phone')) document.getElementById('phone').value    = params.get('phone');
-        if (params.has('notes')) document.getElementById('notes').value    = params.get('notes');
+        if (params.has('phone')) {
+            document.getElementById('phone').value = params.get('phone');
+            if (optionalDrawer) optionalDrawer.open = true;
+        }
+        if (params.has('notes')) {
+            document.getElementById('notes').value = params.get('notes');
+            if (optionalDrawer) optionalDrawer.open = true;
+        }
 
-        // Handle doc type
         if (params.has('doc')) {
             var docSelect = document.getElementById('docType');
             var docVal = params.get('doc');
             for (var i = 0; i < docSelect.options.length; i++) {
                 if (docSelect.options[i].value === docVal) {
                     docSelect.selectedIndex = i;
+                    if (optionalDrawer) optionalDrawer.open = true;
                     break;
                 }
             }
-            // Trigger photo mode if applicable (Home Inspection only;
-            // Photo of Damage uses the standard multi-file upload)
             if (docVal === 'Home Inspection Photos') {
                 enterPhotoMode(ALL_PHOTO_KEYS);
             } else if (docVal === 'Auto Claim / Accident Photos') {
@@ -1328,7 +1142,6 @@
             updateDocExample(docSelect.value);
         }
 
-        // Handle specific photos list: ?photos=bathroom,kitchen,breaker_box
         var requestedPhotoKeys = [];
         if (params.has('photos')) {
             requestedPhotoKeys = params.get('photos').split(',').map(function(k){ return k.trim(); }).filter(Boolean);
@@ -1345,7 +1158,6 @@
             enterPhotoMode(requestedPhotoKeys);
         }
 
-        // Handle custom request: ?customDoc=...&refImg=...
         if (params.has('customDoc')) {
             var desc = params.get('customDoc');
             document.getElementById('customRequestDesc').textContent = desc;
@@ -1360,8 +1172,7 @@
             }
         }
 
-        // Auto-scroll to upload zone when agent sends prefilled link
-        if (params.has('name') || params.has('doc') || params.has('photos') || params.has('customPhotos') || params.has('customDoc')) {
+        if (params.has('photos') || params.has('customPhotos') || params.has('customDoc')) {
             setTimeout(function() {
                 var docExample = document.getElementById('docExample');
                 var target = docExample && docExample.classList.contains('active')
@@ -1370,7 +1181,7 @@
                 if (target) {
                     target.scrollIntoView({ behavior:'smooth', block:'center' });
                 }
-            }, 600);
+            }, 400);
         }
     })();
 
@@ -1381,33 +1192,39 @@
         var valid = true;
         var name = document.getElementById('fullName');
         var email = document.getElementById('email');
-        var docType = document.getElementById('docType');
 
         if (!name.value.trim()) {
             name.classList.add('error');
             document.getElementById('nameError').style.display = 'block';
             valid = false;
-        } else { name.classList.remove('error'); document.getElementById('nameError').style.display = 'none'; }
+        } else {
+            name.classList.remove('error');
+            document.getElementById('nameError').style.display = 'none';
+        }
 
         if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.value.trim())) {
             email.classList.add('error');
             document.getElementById('emailError').style.display = 'block';
             valid = false;
-        } else { email.classList.remove('error'); document.getElementById('emailError').style.display = 'none'; }
-
-        if (!docType.value) { docType.classList.add('error'); valid = false; }
-        else { docType.classList.remove('error'); }
+        } else {
+            email.classList.remove('error');
+            document.getElementById('emailError').style.display = 'none';
+        }
 
         if (photoMode) {
             if (Object.keys(photoFiles).length === 0) {
                 document.getElementById('fileError').style.display = 'block';
                 valid = false;
-            } else { document.getElementById('fileError').style.display = 'none'; }
+            } else {
+                document.getElementById('fileError').style.display = 'none';
+            }
         } else {
             if (selectedFiles.length === 0) {
                 document.getElementById('fileError').style.display = 'block';
                 valid = false;
-            } else { document.getElementById('fileError').style.display = 'none'; }
+            } else {
+                document.getElementById('fileError').style.display = 'none';
+            }
         }
         return valid;
     }
@@ -1422,45 +1239,28 @@
         return 'BL-' + d + '-' + r;
     }
 
-
-    // Dock button: scroll to form if no files yet, submit if files are ready
-    function dockUploadAction() {
-        var hasFiles = photoMode ? Object.keys(photoFiles).length > 0 : selectedFiles.length > 0;
-        if (hasFiles) {
-            handleSubmit();
-        } else {
-            var target = document.getElementById('upload-form') || document.getElementById('uploadZone');
-            if (target) target.scrollIntoView({ behavior:'smooth', block:'start' });
-        }
-    }
-
     async function handleSubmit() {
         if (!validateForm()) {
-            var fe = document.querySelector('.form-input.error');
+            var fe = document.querySelector('.form-input.error') || document.getElementById('fileError');
             if (fe) fe.scrollIntoView({ behavior:'smooth', block:'center' });
             return;
         }
         var confirmationNumber = generateConfirmationNumber();
-        var fileCount = photoMode ? Object.values(photoFiles).reduce(function(total, file) { return total + (Array.isArray(file) ? file.length : (file ? 1 : 0)); }, 0) : selectedFiles.length;
+        var fileCount = photoMode
+            ? Object.values(photoFiles).reduce(function(total, file) { return total + (Array.isArray(file) ? file.length : (file ? 1 : 0)); }, 0)
+            : selectedFiles.length;
         var uploadProgress = document.getElementById('uploadProgress');
         uploadProgress.max = Math.max(1, fileCount);
         uploadProgress.value = 0;
         document.getElementById('uploadStatus').textContent = 'Preparing ' + fileCount + (fileCount === 1 ? ' file...' : ' files...');
 
-        // Switch to sending view
-        document.querySelector('.form-section').style.display = 'none';
-        document.getElementById('stepsSection').style.display  = 'none';
-        document.getElementById('trustBar').style.display      = 'none';
-        document.getElementById('helpSection').style.display   = 'none';
+        // Switch card view to sending
+        document.getElementById('formActiveView').style.display = 'none';
         var sending = document.getElementById('sendingSection');
         sending.classList.add('active');
-        sending.scrollIntoView({ behavior:'smooth', block:'start' });
-
-        var dockUpload = document.getElementById('dockUpload');
-        if (dockUpload) { dockUpload.style.pointerEvents='none'; dockUpload.style.opacity='0.5'; }
+        document.getElementById('formCard').scrollIntoView({ behavior:'smooth', block:'start' });
 
         try {
-            // Build file list
             var filesToUpload = [];
             if (photoMode) {
                 for (var key in photoFiles) {
@@ -1494,7 +1294,7 @@
                 name: document.getElementById('fullName').value.trim(),
                 email: document.getElementById('email').value.trim(),
                 phone: document.getElementById('phone').value.trim(),
-                docType: document.getElementById('docType').value,
+                docType: document.getElementById('docType').value || 'General Document',
                 notes: document.getElementById('notes').value.trim(),
                 confirmationNumber: confirmationNumber,
                 files: filesToUpload,
@@ -1513,11 +1313,7 @@
         } catch(error) {
             console.error('Upload error:', error);
             sending.classList.remove('active');
-            document.querySelector('.form-section').style.display = '';
-            document.getElementById('stepsSection').style.display  = '';
-            document.getElementById('trustBar').style.display      = '';
-            document.getElementById('helpSection').style.display   = '';
-            if (dockUpload) { dockUpload.style.pointerEvents=''; dockUpload.style.opacity=''; }
+            document.getElementById('formActiveView').style.display = '';
             alert('Something went wrong. Please try again or call us at (336) 835-1993.');
         }
     }
@@ -1536,14 +1332,7 @@
         document.getElementById('confirmationDisplay').textContent = confirmationNumber;
         var success = document.getElementById('successSection');
         success.classList.add('active');
-        success.scrollIntoView({ behavior:'smooth', block:'start' });
-        var dockUpload = document.getElementById('dockUpload');
-        if (dockUpload) {
-            dockUpload.innerHTML = '<i class="fas fa-check-circle"></i> Request Sent';
-            dockUpload.style.background = 'linear-gradient(135deg,#10b981,#059669)';
-            dockUpload.style.pointerEvents = '';
-            dockUpload.style.opacity = '';
-        }
+        document.getElementById('formCard').scrollIntoView({ behavior:'smooth', block:'start' });
     }
 
     function resetForm() {
@@ -1552,23 +1341,20 @@
         photoFiles = {};
         renderFileList();
         exitPhotoMode();
-        document.querySelector('.form-section').style.display = '';
-        document.getElementById('stepsSection').style.display  = '';
-        document.getElementById('trustBar').style.display      = '';
-        document.getElementById('helpSection').style.display   = '';
+        updateDocExample('');
+        var optionalDrawer = document.getElementById('optionalDrawer');
+        if (optionalDrawer) optionalDrawer.open = false;
         document.getElementById('successSection').classList.remove('active');
+        document.getElementById('formActiveView').style.display = '';
         document.getElementById('confirmationDisplay').textContent = '—';
-        var dockUpload = document.getElementById('dockUpload');
-        if (dockUpload) { dockUpload.innerHTML='<i class="fas fa-cloud-arrow-up"></i> Send Photos'; dockUpload.style.background=''; }
         window.scrollTo({ top:0, behavior:'smooth' });
     }
 
     function escHtml(str) {
         return String(str).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
     }
-    </script>
-    <script>
-    // Keep photo instructions usable when an externally hosted example is unavailable.
+
+    // Fallback for external photo sample images
     document.addEventListener('error', function(event) {
         var img = event.target;
         if (!(img instanceof HTMLImageElement) || !img.closest('.photo-sample')) return;
