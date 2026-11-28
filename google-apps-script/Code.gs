@@ -290,22 +290,24 @@ function buildOfficePlainBody_(submission, folder, savedFiles, skippedFiles) {
   ].join('\n');
 }
 
-// SENDBILLDOCS — ELITE GMAIL TEMPLATE
-// buildCustomerPlainBody_ functions. Replace these two functions
-
 // ============================================================================
-// CUSTOMER CONFIRMATION EMAIL - GOLD ELITE v2 SHELL (2026-09-18)
-// Same structure as every Bill Layne Insurance Gmail email (the v2 template Bill
-// confirmed in real Gmail on a phone): spacer div first, 1px 600-wide image second,
-// preheader, Outlook ghost, fluid container, seamed cards, black header with the
-// 190px logo and a gold badge, black CTA band, the fixed black footer.
+// CUSTOMER CONFIRMATION EMAIL - GMAIL WHITE ("Speedee White Elite"), 2026-11-28
+// Built from the locked Gmail White shell (bli-gmail-template-designer
+// resources/gmail-white/shell.js): spacer div first, 1px 600-wide image second,
+// preheader, Outlook ghost, fluid 600 white card on #EEF2F6, clean white header
+// with the agency logo + "Here when you need us.", Speedee hero with the
+// confirmation badge, meta strip, body, warm-gold Next-step band, white footer.
 // Wording follows the document type: "tow bill" (the /towing/ page), "photos", or
-// "documents". Non-ASCII stays entity-encoded.
+// "documents". Non-ASCII stays entity-encoded. Replaces the black Gold Elite v2
+// version of 2026-09-18.
 // ============================================================================
-var GE_FONT = "font-family:Arial,Helvetica,sans-serif;";
-var GE_SERIF = "font-family:Georgia,'Times New Roman',serif;";
-var GE_TSA = "-webkit-text-size-adjust:100%;-ms-text-size-adjust:100%;";
-var GE_LOGO = 'https://img.billlayneinsurance.com/cdn-cgi/image/width=380,format=png/i/2026/08/bli-agency-logo-4jqj2j.png';
+var GW_FONT = "'Plus Jakarta Sans','Google Sans','Product Sans',-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif";
+var GW_LOGO = 'https://img.billlayneinsurance.com/i/2026/08/bli-agency-logo-4jqj2j.png';
+var GW_SPACER_PNG = 'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mNkYAAAAAYAAjCB0C8AAAAASUVORK5CYII=';
+
+function gwT_(extra) {
+  return 'font-family:' + GW_FONT + ';-webkit-text-size-adjust:100%;' + extra;
+}
 
 function submissionNoun_(submission) {
   var docType = String(submission.docType || '');
@@ -314,199 +316,252 @@ function submissionNoun_(submission) {
   return { noun: 'documents', plural: true, label: 'Documents' };
 }
 
-function goldEliteLink_(href, text, color) {
-  return '<a href="' + href + '" style="color:' + (color || '#D4A843') + ';text-decoration:none;font-weight:bold;">' + text + '</a>';
-}
-
-function goldEliteHeader_(badgeText) {
-  return '<!-- HEADER -->' +
-    '<tr><td style="padding-bottom:4px;">' +
-    '<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" bgcolor="#000000" style="background-color:#000000;border-radius:16px 16px 0 0;">' +
-    '<tr><td style="background-color:#000000;padding:18px 24px;border-bottom:4px solid #D4A843;border-radius:16px 16px 0 0;">' +
+function gwHeader_() {
+  return '<!-- SECTION 1 - CLEAN WHITE BRAND HEADER (LOCKED) -->' +
+    '<tr><td bgcolor="#FFFFFF" style="background-color:#FFFFFF;padding:20px 26px 18px 26px;border-bottom:1px solid #E8EEF5">' +
     '<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0"><tr>' +
-    '<td align="left" valign="middle" style="padding:0;"><img src="' + GE_LOGO + '" alt="Bill Layne Insurance Agency" width="190" style="display:block;width:190px;max-width:190px;height:auto;border:0;"></td>' +
-    '<td align="right" valign="middle" style="padding:0 0 0 12px;"><table role="presentation" cellpadding="0" cellspacing="0" border="0" align="right"><tr><td style="' + GE_TSA + 'border:1px solid #D4A843;padding:7px 13px;' + GE_FONT + 'font-size:11px;line-height:14px;font-weight:bold;letter-spacing:1.5px;text-transform:uppercase;color:#D4A843;">' + badgeText + '</td></tr></table></td>' +
+    '<td width="54%" align="left" valign="middle" style="width:54%">' +
+    '<a href="https://www.billlayneinsurance.com" target="_blank" rel="noopener" style="display:inline-block;text-decoration:none"><img class="lg-agency" src="' + GW_LOGO + '" alt="Bill Layne Insurance Agency" width="164" style="width:164px;max-width:164px;height:auto;display:block;border:0"></a>' +
+    '</td>' +
+    '<td width="46%" align="right" valign="middle" style="width:46%;text-align:right">' +
+    '<div style="' + gwT_('font-size:15px;font-weight:800;color:#0B1F3A;letter-spacing:-0.3px;line-height:1.2') + '">Here when you need us.</div>' +
+    '<div style="' + gwT_('font-size:12.5px;font-weight:600;color:#64748B;margin-top:2px;line-height:1.2') + '">Your local NC agency</div>' +
+    '</td>' +
     '</tr></table>' +
-    '</td></tr></table>' +
     '</td></tr>';
 }
 
-function goldEliteFooter_(trailing) {
-  return '<!-- FOOTER -->' +
-    '<tr><td>' +
-    '<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" bgcolor="#000000" style="background-color:#000000;border-radius:0 0 16px 16px;">' +
-    '<tr><td style="padding:26px 20px 30px 20px;text-align:center;border-radius:0 0 16px 16px;">' +
-    '<table role="presentation" cellpadding="0" cellspacing="0" border="0" align="center" style="margin:0 auto 14px auto;"><tr><td bgcolor="#ffffff" style="background-color:#ffffff;padding:8px 14px;border-radius:6px;"><img src="' + GE_LOGO + '" alt="Bill Layne Insurance Agency" width="150" style="display:block;width:150px;max-width:150px;height:auto;border:0;"></td></tr></table>' +
-    '<div style="' + GE_TSA + GE_SERIF + 'font-size:15px;line-height:20px;color:#ffffff;font-weight:bold;">Bill Layne Insurance Agency</div>' +
-    '<div style="' + GE_TSA + GE_FONT + 'font-size:11px;line-height:16px;color:#D4A843;font-weight:bold;letter-spacing:.5px;padding-top:3px;">Your Neighbor. Your Agent.</div>' +
-    '<div style="' + GE_TSA + GE_FONT + 'font-size:12.5px;line-height:20px;color:#c9c9c9;padding-top:10px;">' +
-    '1283 N Bridge St, PO Box 827, Elkin, NC 28621<br>' +
-    goldEliteLink_('tel:+13368351993', '(336) 835-1993') + ' &middot; ' +
-    goldEliteLink_('mailto:Save&#64;BillLayneInsurance&#46;com', 'Save&#64;BillLayneInsurance&#46;com') + '<br>' +
-    goldEliteLink_('https://www.BillLayneInsurance.com', 'www.BillLayneInsurance.com') +
-    '</div>' +
-    '<div style="' + GE_TSA + GE_FONT + 'font-size:12.5px;line-height:20px;color:#ffffff;padding-top:14px;">' +
-    goldEliteLink_('https://www.billlayneinsurance.com/clients/', 'Client Hub', '#ffffff') + ' &middot; ' +
-    goldEliteLink_('https://www.billlayneinsurance.com/service-center#payment-panel', 'Pay', '#ffffff') + ' &middot; ' +
-    goldEliteLink_('https://www.billlayneinsurance.com/service-center#idcard-panel', 'ID Cards', '#ffffff') + ' &middot; ' +
-    goldEliteLink_('https://www.billlayneinsurance.com/claims-center/', 'Claims', '#ffffff') +
-    '</div>' +
-    '<div style="' + GE_TSA + GE_FONT + 'font-size:12.5px;line-height:20px;padding-top:6px;">' + goldEliteLink_('https://g.page/r/CXGq9B7-jzu7EBM/review', '&#9733; Review us on Google') + '</div>' +
-    '<div style="' + GE_TSA + GE_FONT + 'font-size:12.5px;line-height:20px;color:#D4A843;padding-top:9px;">' +
-    goldEliteLink_('https://www.facebook.com/dollarbillagency', 'Facebook') + ' &middot; ' +
-    goldEliteLink_('https://www.instagram.com/ncautoandhome', 'Instagram') + ' &middot; ' +
-    goldEliteLink_('https://www.tiktok.com/@ncautoandhome', 'TikTok') + ' &middot; ' +
-    goldEliteLink_('https://www.youtube.com/@ncautoandhome', 'YouTube') + ' &middot; ' +
-    goldEliteLink_('https://x.com/shopsavecompare', 'X') +
-    '</div>' +
-    '<div style="' + GE_TSA + GE_FONT + 'font-size:10.5px;line-height:15px;color:#8a8a8a;padding-top:14px;">NC License #6571216 &middot; Serving North Carolina since 2005</div>' +
-    (trailing || '') +
-    '</td></tr></table>' +
+function gwFooter_(disclosure) {
+  return '<!-- SECTION 7 - CLEAN WHITE AGENCY FOOTER (LOCKED) -->' +
+    '<tr><td bgcolor="#FFFFFF" align="center" style="background-color:#FFFFFF;padding:24px 26px 28px 26px;text-align:center">' +
+    '<img src="' + GW_LOGO + '" alt="Bill Layne Insurance Agency" width="140" style="width:140px;max-width:140px;height:auto;display:inline-block;border:0">' +
+    '<div style="' + gwT_('font-size:14px;font-weight:800;color:#0B1F3A;letter-spacing:-0.2px;margin-top:10px;line-height:1.4') + '">Bill Layne Insurance Agency</div>' +
+    '<div style="' + gwT_('font-size:12.5px;font-weight:600;color:#64748B;margin-top:3px;line-height:1.6') + '">1283 N Bridge St, Elkin, NC 28621 &middot; <a href="tel:+13368351993" style="color:#003F87;font-weight:800;text-decoration:none">(336) 835-1993</a> &middot; <a href="mailto:Save&#64;BillLayneInsurance&#46;com" style="color:#003F87;font-weight:800;text-decoration:none">Save&#64;BillLayneInsurance&#46;com</a></div>' +
+    '<div style="' + gwT_('font-size:12.5px;font-weight:600;margin-top:2px;line-height:1.6') + '"><a href="https://www.billlayneinsurance.com" target="_blank" rel="noopener" style="color:#003F87;font-weight:800;text-decoration:none">www.BillLayneInsurance.com</a></div>' +
+    '<div style="' + gwT_('font-size:11px;font-weight:500;color:#94A3B8;margin-top:12px;line-height:1.5') + '">' + disclosure + '</div>' +
     '</td></tr>';
 }
 
-function goldEliteDetailRow_(label, value, last) {
-  return '<tr><td valign="top" style="padding:0 0 14px 0;">' +
-    '<div style="' + GE_TSA + GE_FONT + 'font-size:15px;line-height:21px;color:#000000;font-weight:bold;">' + label + '</div>' +
-    '<div style="' + GE_TSA + GE_FONT + 'font-size:14px;line-height:21px;color:#555555;padding-top:4px;">' + value + '</div>' +
-    '</td></tr>' + (last ? '' : '<tr><td style="padding:0 0 14px 0;border-top:1px solid #ece3d2;"></td></tr>');
+function gwSectionHead_(pill, heading) {
+  return '<div style="margin-bottom:6px"><span style="' + gwT_('display:inline-block;background-color:#FFC72C;color:#0B1F3A;font-size:12px;font-weight:900;letter-spacing:0.9px;text-transform:uppercase;padding:3px 10px;border-radius:999px;line-height:1.4') + '">' + pill + '</span></div>' +
+    '<h2 style="' + gwT_('font-size:22px;font-weight:900;letter-spacing:-0.6px;color:#0B1F3A;margin:0 0 14px 0;padding:0;line-height:1.2') + '">' + heading + '</h2>';
 }
 
-function goldEliteStep_(num, title, desc, last) {
-  return '<tr><td valign="top" width="34" style="width:34px;padding:0 12px ' + (last ? '0' : '14px') + ' 0;">' +
-    '<table role="presentation" cellpadding="0" cellspacing="0" border="0"><tr><td width="28" height="28" align="center" valign="middle" bgcolor="#000000" style="' + GE_TSA + 'width:28px;height:28px;background-color:#000000;border-radius:6px;' + GE_FONT + 'font-size:13px;font-weight:bold;color:#D4A843;">' + num + '</td></tr></table></td>' +
-    '<td valign="top" style="padding:0 0 ' + (last ? '0' : '14px') + ' 0;">' +
-    '<div style="' + GE_TSA + GE_FONT + 'font-size:15px;line-height:21px;color:#000000;font-weight:bold;">' + title + '</div>' +
-    '<div style="' + GE_TSA + GE_FONT + 'font-size:14px;line-height:21px;color:#555555;padding-top:2px;">' + desc + '</div>' +
+function gwTableOpen_(subheader) {
+  return '<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="border:1.5px solid #E2E8F0;border-radius:16px;overflow:hidden;border-collapse:separate">' +
+    '<tr><td bgcolor="#F8FAFC" style="' + gwT_('background-color:#F8FAFC;padding:10px 18px;border-bottom:1px solid #E2E8F0;font-size:12.5px;font-weight:800;letter-spacing:0.9px;text-transform:uppercase;color:#64748B;line-height:1.3') + '">' + subheader + '</td></tr>';
+}
+
+function gwBadge_(text) {
+  return '<div style="' + gwT_('width:38px;height:38px;border-radius:10px;background-color:#EFF6FF;border:1px solid #DBEAFE;color:#003F87;font-size:' + (text.length > 2 ? '12px' : '16.5px') + ';font-weight:900;text-align:center;line-height:38px') + '">' + text + '</div>';
+}
+
+function gwStepRow_(num, title, value, detail, last) {
+  return '<tr><td bgcolor="#FFFFFF" style="background-color:#FFFFFF;padding:16px 18px;' + (last ? '' : 'border-bottom:1px solid #EEF2F6') + '">' +
+    '<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0"><tr>' +
+    '<td width="44" valign="top" style="width:44px;padding-right:6px">' + gwBadge_(num) + '</td>' +
+    '<td valign="top">' +
+    '<div style="' + gwT_('font-size:18.5px;font-weight:800;color:#0B1F3A;letter-spacing:-0.3px;line-height:26px') + '">' + title + '</div>' +
+    '<div style="' + gwT_('font-size:18px;font-weight:800;color:#0052B4;letter-spacing:-0.2px;margin-top:2px;line-height:25px') + '">' + value + '</div>' +
+    '<div style="' + gwT_('font-size:15px;font-weight:500;color:#64748B;margin-top:3px;line-height:21px') + '">' + detail + '</div>' +
+    '</td>' +
+    '</tr></table>' +
+    '</td></tr>';
+}
+
+function gwFileRow_(file, last) {
+  var lower = String(file.name || '').toLowerCase();
+  var tag = /\.(jpg|jpeg|png|gif|webp|heic|heif|bmp|tif|tiff)$/.test(lower) ? 'IMG' : /\.pdf$/.test(lower) ? 'PDF' : 'DOC';
+  return '<tr><td bgcolor="#FFFFFF" style="background-color:#FFFFFF;padding:12px 18px;' + (last ? '' : 'border-bottom:1px solid #EEF2F6') + '">' +
+    '<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0"><tr>' +
+    '<td width="44" valign="middle" style="width:44px;padding-right:6px">' + gwBadge_(tag) + '</td>' +
+    '<td valign="middle">' +
+    '<div style="' + gwT_('font-size:16.5px;font-weight:800;color:#0B1F3A;letter-spacing:-0.2px;line-height:23px;word-break:break-word') + '">' + htmlEscape_(file.name) + '</div>' +
+    '<div style="' + gwT_('font-size:15px;font-weight:500;color:#64748B;margin-top:2px;line-height:21px') + '">' + htmlEscape_(formatFileSize_(file.sizeBytes)) + ' &middot; saved securely</div>' +
+    '</td>' +
+    '</tr></table>' +
     '</td></tr>';
 }
 
 function buildCustomerHtmlBody_(runtime, submission, savedFiles) {
   var kind = submissionNoun_(submission);
+  var isTow = kind.noun === 'tow bill';
   var firstName = htmlEscape_((submission.name || 'there').split(' ')[0]);
   var ref = htmlEscape_(submission.confirmationNumber);
-  var localTime = '';
+  var tz = runtime.timeZone || APP_CONFIG.defaultTimeZone;
+  var receivedDate = '';
+  var receivedTime = '';
   try {
     var d = new Date(submission.timestamp);
-    localTime = Utilities.formatDate(d, runtime.timeZone || APP_CONFIG.defaultTimeZone, "MMMM d, yyyy 'at' h:mm a");
+    if (isNaN(d.getTime())) d = new Date();
+    receivedDate = Utilities.formatDate(d, tz, 'MMM d, yyyy');
+    receivedTime = Utilities.formatDate(d, tz, 'h:mm a');
   } catch (e) {
-    localTime = submission.timestamp;
+    receivedDate = htmlEscape_(submission.timestamp);
   }
+  var fileCount = savedFiles.length;
+  var isAre = kind.plural ? 'are' : 'is';
+  var itThem = kind.plural ? 'them' : 'it';
 
-  var fileRows = savedFiles.map(function(file, index) {
-    var lower = String(file.name || '').toLowerCase();
-    var icon = lower.match(/\.(jpg|jpeg|png|gif|webp|heic|heif|bmp|tiff)$/) ? '&#128248;' : lower.match(/\.pdf$/) ? '&#128203;' : '&#128196;';
-    return '<tr><td style="padding:9px 0;' + (index ? 'border-top:1px solid #ece3d2;' : '') + '">' +
-      '<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0"><tr>' +
-      '<td valign="top" style="' + GE_TSA + GE_FONT + 'font-size:14px;line-height:20px;color:#000000;padding-right:12px;">' + icon + ' ' + htmlEscape_(file.name) + '</td>' +
-      '<td valign="top" align="right" style="' + GE_TSA + GE_FONT + 'font-size:12.5px;line-height:20px;color:#8a8a8a;">' + htmlEscape_(formatFileSize_(file.sizeBytes)) + '</td>' +
-      '</tr></table></td></tr>';
-  }).join('');
+  var preheader = 'We received your ' + kind.noun + ' (confirmation ' + ref + '). ' + (kind.plural ? 'They are' : 'It is') + ' saved securely with your file.';
+  var subhead = 'Your ' + kind.noun + ' ' + isAre + ' saved securely with your file. Our team will review ' + itThem + ' and follow up if anything else is needed.';
+  var body1 = isTow
+    ? 'Thank you for sending your tow bill. Our team will review it and work on the towing reimbursement with your insurance company. There is nothing else you need to do right now.'
+    : 'Thank you for sending these to us. Our team will review what you sent and add it to your account. There is nothing else you need to do right now.';
+  var nextSubject = encodeURIComponent(isTow ? 'Tow bill upload' : (kind.label + ' upload'));
 
-  var got = kind.plural ? 'we got your ' + kind.noun : 'we got your ' + kind.noun;
-  var preheader = 'We received your ' + kind.noun + ' &mdash; confirmation ' + ref + '. Saved securely; we follow up if anything else is needed.';
-  var heroBody = kind.noun === 'tow bill'
-    ? 'Your tow bill is saved securely with your file. We will review it and follow up, usually within 1 business day, if anything else is needed.'
-    : 'Your ' + kind.noun + ' ' + (kind.plural ? 'are' : 'is') + ' saved securely with your file. Our team will review ' + (kind.plural ? 'them' : 'it') + ' and follow up, usually within 1 business day, if anything else is needed.';
+  var hero =
+    '<!-- SECTION 2 - SPEEDEE HERO BANNER -->' +
+    '<tr><td bgcolor="#FFFFFF" class="hero-pad" style="background:linear-gradient(180deg,#FFFFFF 0%,#F8FAFC 76%,#EFF4FA 100%);background-color:#FFFFFF;padding:26px 26px 24px 26px;border-bottom:1px solid #E2E8F0">' +
+    '<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0"><tr>' +
+    '<td align="left" valign="middle"><div style="' + gwT_('font-size:13px;font-weight:800;letter-spacing:1.2px;text-transform:uppercase;color:#9A6700;line-height:1.3') + '">' + kind.label + ' received</div></td>' +
+    '<td align="right" valign="middle">' +
+    '<table role="presentation" cellpadding="0" cellspacing="0" border="0" align="right"><tr>' +
+    '<td bgcolor="#FFFFFF" style="background-color:#FFFFFF;border:1px solid #E2E8F0;border-radius:12px;padding:6px 12px;text-align:right">' +
+    '<div style="' + gwT_('font-size:11px;font-weight:800;letter-spacing:0.9px;text-transform:uppercase;color:#64748B;line-height:1.3') + '">Confirmation #</div>' +
+    '<div style="' + gwT_('font-size:14px;font-weight:900;color:#003F87;line-height:1.3') + '">' + ref + '</div>' +
+    '</td>' +
+    '</tr></table>' +
+    '</td>' +
+    '</tr></table>' +
+    '<h1 class="hero-headline" style="' + gwT_('font-size:35px;font-weight:900;line-height:1.06;letter-spacing:-1.1px;color:#0B1F3A;margin:18px 0 0 0;padding:0') + '">Thank you, ' + firstName + '.</h1>' +
+    '<p style="' + gwT_('font-size:16.5px;font-weight:600;line-height:1.45;color:#334155;margin:8px 0 0 0;padding:0') + '">' + subhead + '</p>' +
+    '<table role="presentation" cellpadding="0" cellspacing="0" border="0" style="margin-top:14px;border:1px solid #CBD5E1;border-radius:999px;background-color:#FFFFFF"><tr>' +
+    '<td style="padding:3px">' +
+    '<table role="presentation" cellpadding="0" cellspacing="0" border="0"><tr>' +
+    '<td bgcolor="#FFC72C" style="' + gwT_('background-color:#FFC72C;border-radius:999px;padding:6px 12px;font-size:12px;font-weight:900;letter-spacing:0.9px;text-transform:uppercase;color:#0B1F3A;line-height:1.2') + '">Received</td>' +
+    '<td style="' + gwT_('padding:6px 12px 6px 10px;font-size:14.5px;font-weight:800;color:#0B1F3A;line-height:1.2') + '">' + fileCount + ' file' + (fileCount === 1 ? '' : 's') + ' &middot; ' + receivedDate + '</td>' +
+    '</tr></table>' +
+    '</td>' +
+    '</tr></table>' +
+    '</td></tr>';
 
-  var rows = [
-    goldEliteHeader_(kind.label + ' received'),
+  var metaCell = function(width, label, value, pad) {
+    return '<td width="' + width + '%" valign="top" style="width:' + width + '%;' + pad + '">' +
+      '<div style="' + gwT_('font-size:13px;font-weight:700;color:#64748B;line-height:1.3') + '">' + label + '</div>' +
+      '<div style="' + gwT_('font-size:16.5px;font-weight:900;color:#0B1F3A;letter-spacing:-0.3px;margin-top:2px;line-height:1.3') + '">' + value + '</div>' +
+      '</td>';
+  };
+  var meta =
+    '<!-- SECTION 3 - THREE-COLUMN METADATA STRIP -->' +
+    '<tr><td bgcolor="#FFFFFF" style="background-color:#FFFFFF;padding:16px 26px;border-bottom:1px solid #E8EEF5">' +
+    '<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0"><tr>' +
+    metaCell(34, 'What you sent', htmlEscape_(submission.docType || kind.label), 'padding-right:8px') +
+    metaCell(36, 'Received', receivedDate + (receivedTime ? '<br>' + receivedTime : ''), 'padding-right:8px') +
+    metaCell(30, 'Name', htmlEscape_(submission.name || ''), '') +
+    '</tr></table>' +
+    '</td></tr>';
 
-    // HERO
-    '<tr><td style="padding-bottom:4px;">' +
-    '<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" bgcolor="#ffffff" style="background-color:#ffffff;border:1px solid #e3dccd;">' +
-    '<tr><td style="padding:0;line-height:0;font-size:0;"><img src="' + APP_CONFIG.emailHeroImageUrl + '" alt="Your upload was received" width="600" style="display:block;width:100%;max-width:600px;height:auto;border:0;"></td></tr>' +
-    '<tr><td class="hero-pad" style="padding:30px 20px 26px 20px;text-align:center;">' +
-    '<div style="' + GE_TSA + GE_FONT + 'font-size:12px;line-height:16px;font-weight:bold;letter-spacing:1.6px;text-transform:uppercase;color:#8a6d2f;">&#9989; Received</div>' +
-    '<div style="' + GE_TSA + GE_SERIF + 'font-size:27px;line-height:33px;color:#000000;padding-top:12px;">Thank you, ' + firstName + ' &mdash; ' + got + '.</div>' +
-    '<div style="' + GE_TSA + GE_FONT + 'font-size:15px;line-height:23px;color:#374151;padding-top:14px;">' + heroBody + '</div>' +
-    '<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0"><tr><td align="center" style="padding-top:16px;">' +
-    '<table role="presentation" cellpadding="0" cellspacing="0" border="0"><tr><td style="background-color:#fdfbf6;border:1px solid #e3dccd;border-radius:4px;padding:9px 16px;text-align:center;">' +
-    '<div style="' + GE_TSA + GE_FONT + 'font-size:10px;line-height:14px;font-weight:bold;letter-spacing:1px;text-transform:uppercase;color:#8a6d2f;">Confirmation</div>' +
-    '<div style="' + GE_TSA + GE_FONT + 'font-size:15px;line-height:20px;font-weight:bold;color:#000000;padding-top:2px;">' + ref + '</div>' +
-    '</td></tr></table>' +
-    '</td></tr></table>' +
-    '</td></tr></table>' +
-    '</td></tr>',
+  var files = '';
+  savedFiles.forEach(function(file, index) {
+    files += gwFileRow_(file, index === savedFiles.length - 1);
+  });
 
-    // DETAILS + FILES
-    '<tr><td style="padding-bottom:4px;">' +
-    '<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" bgcolor="#fdfbf6" style="background-color:#fdfbf6;border:1px solid #e3dccd;">' +
-    '<tr><td class="card-pad" style="padding:24px 20px 10px 20px;">' +
-    '<div style="' + GE_TSA + GE_FONT + 'font-size:11px;line-height:15px;font-weight:bold;letter-spacing:1.6px;text-transform:uppercase;color:#8a6d2f;padding-bottom:14px;">Submission details</div>' +
-    '<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0">' +
-    goldEliteDetailRow_('Confirmation #', ref, false) +
-    goldEliteDetailRow_('What you sent', htmlEscape_(submission.docType || kind.label), false) +
-    goldEliteDetailRow_('Received', htmlEscape_(localTime), false) +
-    goldEliteDetailRow_('Name on file', htmlEscape_(submission.name || ''), true) +
+  var towBox = isTow
+    ? '<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" bgcolor="#F8FAFC" style="margin-top:20px;background-color:#F8FAFC;border:1.5px solid #E2E8F0;border-radius:16px;border-collapse:separate">' +
+      '<tr><td style="padding:18px">' +
+      '<div style="' + gwT_('font-size:12.5px;font-weight:800;letter-spacing:1.1px;text-transform:uppercase;color:#9A6700;line-height:1.3') + '">Quick check</div>' +
+      '<div style="' + gwT_('font-size:18.5px;font-weight:900;color:#0B1F3A;letter-spacing:-0.3px;margin-top:3px;line-height:1.3') + '">Your tow receipt should show</div>' +
+      '<div style="' + gwT_('font-size:16.5px;font-weight:500;color:#334155;margin-top:8px;line-height:1.6') + '">' +
+      '&bull;&nbsp; Policyholder&rsquo;s full name and address<br>' +
+      '&bull;&nbsp; Vehicle year, make and full VIN<br>' +
+      '&bull;&nbsp; Date the vehicle was towed<br>' +
+      '&bull;&nbsp; Where it was towed from and to<br>' +
+      '&bull;&nbsp; Total towing amount' +
+      '</div>' +
+      '<div style="' + gwT_('font-size:15px;font-weight:500;color:#64748B;margin-top:8px;line-height:21px') + '">Missing something? Reply to this email with the details, or ask the towing company for an itemized bill. Send it anyway and we will help.</div>' +
+      '</td></tr>' +
+      '</table>'
+    : '';
+
+  var body =
+    '<!-- SECTION 4 - BODY -->' +
+    '<tr><td bgcolor="#FFFFFF" class="card-pad" style="background-color:#FFFFFF;padding:24px 26px 14px 26px">' +
+    '<div style="' + gwT_('font-size:19px;font-weight:800;color:#0B1F3A;letter-spacing:-0.3px;margin:0 0 10px 0;line-height:1.3') + '">Hi ' + firstName + ',</div>' +
+    '<p style="' + gwT_('font-size:17px;font-weight:500;line-height:1.65;color:#334155;margin:0 0 20px 0;padding:0') + '">' + body1 + '</p>' +
+    gwSectionHead_('Files received', 'What we received') +
+    gwTableOpen_(fileCount + ' file' + (fileCount === 1 ? '' : 's') + ' &middot; confirmation ' + ref) +
+    files +
     '</table>' +
-    '<div style="' + GE_TSA + GE_FONT + 'font-size:11px;line-height:15px;font-weight:bold;letter-spacing:1.6px;text-transform:uppercase;color:#8a6d2f;padding:8px 0 6px 0;">Files received (' + savedFiles.length + ')</div>' +
-    '<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" bgcolor="#ffffff" style="background-color:#ffffff;border:1px solid #e3dccd;"><tr><td style="padding:4px 12px;"><table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0">' + fileRows + '</table></td></tr></table>' +
-    (kind.noun === 'tow bill'
-      ? '<div style="' + GE_TSA + GE_FONT + 'font-size:11px;line-height:15px;font-weight:bold;letter-spacing:1.6px;text-transform:uppercase;color:#8a6d2f;padding:18px 0 6px 0;">Your receipt should show</div>' +
-        '<div style="' + GE_TSA + GE_FONT + 'font-size:14px;line-height:22px;color:#555555;">' +
-        '&bull; Policyholder&rsquo;s full name and address<br>' +
-        '&bull; Vehicle year, make and full VIN<br>' +
-        '&bull; Date the vehicle was towed<br>' +
-        '&bull; Where it was towed from and where it was towed to<br>' +
-        '&bull; Total towing amount' +
-        '</div>' +
-        '<div style="' + GE_TSA + GE_FONT + 'font-size:13px;line-height:20px;color:#8a8a8a;padding-top:8px;">Missing something? Reply to this email with the details, or ask the towing company for a corrected, itemized bill.</div>'
-      : '') +
-    '<div style="height:14px;line-height:14px;font-size:0;">&nbsp;</div>' +
-    '</td></tr></table>' +
-    '</td></tr>',
-
-    // WHAT HAPPENS NEXT
-    '<tr><td style="padding-bottom:4px;">' +
-    '<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" bgcolor="#ffffff" style="background-color:#ffffff;border:1px solid #e3dccd;">' +
-    '<tr><td class="card-pad" style="padding:24px 20px;">' +
-    '<div style="' + GE_TSA + GE_FONT + 'font-size:11px;line-height:15px;font-weight:bold;letter-spacing:1.6px;text-transform:uppercase;color:#8a6d2f;padding-bottom:14px;">What happens next</div>' +
-    '<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0">' +
-    goldEliteStep_('1', 'Saved securely', 'Your ' + kind.noun + ' ' + (kind.plural ? 'are' : 'is') + ' filed with your account.', false) +
-    goldEliteStep_('2', 'We take it from here', 'Our team reviews what you sent' + (kind.noun === 'tow bill' ? ' and handles the tow reimbursement with your carrier' : '') + '.', false) +
-    goldEliteStep_('3', 'We follow up', 'Usually within 1 business day, and only if anything else is needed.', true) +
+    towBox +
+    '<div style="height:22px;line-height:22px;font-size:0">&nbsp;</div>' +
+    gwSectionHead_('Next steps', 'What happens next') +
+    gwTableOpen_('How our team handles your upload') +
+    gwStepRow_('1', 'Saved securely', 'Filed with your account', 'Your ' + kind.noun + ' ' + isAre + ' stored safely with your file. Keep your original' + (isTow ? ' receipt' : 's') + ' for your records.', false) +
+    gwStepRow_('2', 'We take it from here', isTow ? 'Tow reimbursement with your carrier' : 'Reviewed by our team', isTow ? 'We review your tow bill and send it to your insurance company for the towing reimbursement.' : 'Our team reviews what you sent and handles the next step with your insurance company if one is needed.', false) +
+    gwStepRow_('3', 'We follow up', 'Usually within 1 business day', 'We only reach out if anything else is needed. No news means you are all set.', true) +
     '</table>' +
-    '</td></tr></table>' +
-    '</td></tr>',
-
-    // CTA
-    '<tr><td style="padding-bottom:4px;">' +
-    '<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" bgcolor="#000000" style="background-color:#000000;border-left:5px solid #D4A843;">' +
-    '<tr><td class="card-pad" style="padding:22px 20px;">' +
-    '<div style="' + GE_TSA + GE_SERIF + 'font-size:19px;line-height:25px;color:#ffffff;">Questions? We&rsquo;re here.</div>' +
-    '<div style="' + GE_TSA + GE_FONT + 'font-size:14px;line-height:22px;color:#e5e7eb;padding-top:7px;">No action is needed. If you have something to add, reply to this email or reach us below.</div>' +
-    '<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="margin-top:16px;">' +
-    '<tr><td class="full-btn" align="center" style="background-color:#D4A843;border-radius:6px;"><a href="tel:+13368351993" style="' + GE_TSA + 'display:block;padding:14px 18px;' + GE_FONT + 'font-size:15px;font-weight:bold;color:#000000;text-decoration:none;">Call (336) 835-1993</a></td></tr>' +
-    '<tr><td height="8" style="font-size:0;line-height:8px;">&nbsp;</td></tr>' +
-    '<tr><td class="full-btn" align="center" style="border:1px solid #3a3a3a;border-radius:6px;"><a href="mailto:Save&#64;BillLayneInsurance&#46;com?subject=' + encodeURIComponent('Question about ' + submission.confirmationNumber) + '" style="' + GE_TSA + 'display:block;padding:14px 18px;' + GE_FONT + 'font-size:15px;font-weight:bold;color:#ffffff;text-decoration:none;">Email Us</a></td></tr>' +
-    '<tr><td align="center" style="' + GE_TSA + 'padding-top:10px;' + GE_FONT + 'font-size:12.5px;line-height:18px;color:#c9c9c9;">Prefer to text? <a href="sms:+13368279065" style="color:#D4A843;text-decoration:none;font-weight:bold;">(336) 827-9065</a></td></tr>' +
+    '<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="margin-top:20px">' +
+    '<tr><td style="border-top:1px solid #E8EEF5;padding-top:18px;padding-bottom:6px">' +
+    '<div style="' + gwT_('font-size:18.5px;font-weight:800;color:#0B1F3A;letter-spacing:-0.3px;line-height:1.3') + '">Questions? We&rsquo;re here to help.</div>' +
+    '<div style="' + gwT_('font-size:16.5px;font-weight:500;line-height:1.6;color:#334155;margin-top:4px') + '">Reply to this email or call <a href="tel:+13368351993" style="color:#003F87;font-weight:800;text-decoration:none">336-835-1993</a>.</div>' +
+    '<div style="' + gwT_('font-size:16.5px;font-weight:800;color:#0B1F3A;margin-top:10px;line-height:1.4') + '">Bill Layne Insurance Team</div>' +
+    '</td></tr>' +
     '</table>' +
-    '</td></tr></table>' +
-    '</td></tr>',
+    '</td></tr>';
 
-    goldEliteFooter_('<div style="' + GE_TSA + GE_FONT + 'font-size:10.5px;line-height:16px;color:#8a8a8a;padding-top:12px;">This confirms we received your upload; it does not change your policy or confirm coverage. To unsubscribe from agency communications, reply with UNSUBSCRIBE.</div>')
-  ].join('');
+  var nextStep =
+    '<!-- SECTION 6 - NEXT STEP BAND (warm gold) -->' +
+    '<tr><td bgcolor="#FFFBEB" style="background-color:#FFFBEB;border-top:1.5px solid #FDE68A;border-bottom:1.5px solid #FDE68A;padding:22px 26px 24px 26px">' +
+    '<div style="' + gwT_('font-size:12.5px;font-weight:800;letter-spacing:1px;text-transform:uppercase;color:#9A6700;line-height:1.3') + '">Something to add?</div>' +
+    '<div style="' + gwT_('font-size:19.5px;font-weight:900;color:#0B1F3A;letter-spacing:-0.4px;margin-top:2px;line-height:1.25') + '">Forgot a page or have a question?</div>' +
+    '<div style="' + gwT_('font-size:15px;font-weight:600;color:#475569;margin-top:3px;line-height:1.45') + '">Reply to this email with anything else, or text our office at (336) 827-9065. You can also send us a note with the button below.</div>' +
+    '<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="margin-top:14px"><tr><td align="center" style="text-align:center">' +
+    '<a href="https://quote-template-studio.pages.dev/gmail-response?subject=' + nextSubject + '" target="_blank" rel="noopener" style="' + gwT_('display:inline-block;background-color:#FFC72C;color:#0B1F3A;font-size:15.5px;font-weight:900;letter-spacing:-0.2px;line-height:22px;text-decoration:none;padding:13px 24px;border-radius:999px;border:1.5px solid #E5B022;text-align:center') + '">Send us a question or change &rarr;</a>' +
+    '</td></tr></table>' +
+    '</td></tr>';
+
+  var disclosure = 'This confirms we received your upload. It does not amend, extend or alter the coverage afforded by your policy. Your policy documents govern.';
 
   return '<!DOCTYPE html>' +
     '<html lang="en" xmlns="http://www.w3.org/1999/xhtml" xmlns:v="urn:schemas-microsoft-com:vml" xmlns:o="urn:schemas-microsoft-com:office:office">' +
-    '<head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><meta name="x-apple-disable-message-reformatting"><meta name="color-scheme" content="light only"><meta name="supported-color-schemes" content="light only">' +
-    '<title>' + htmlEscape_(kind.label) + ' received &mdash; ' + ref + ' | Bill Layne Insurance</title>' +
-    '<!--[if mso]><xml><o:OfficeDocumentSettings><o:PixelsPerInch>96</o:PixelsPerInch></o:OfficeDocumentSettings></xml><style>table{border-collapse:collapse}</style><![endif]-->' +
-    '<style>body,table,td,a{-webkit-text-size-adjust:100%;-ms-text-size-adjust:100%}table,td{mso-table-lspace:0;mso-table-rspace:0}img{-ms-interpolation-mode:bicubic;border:0;height:auto;line-height:100%;outline:none;text-decoration:none}body{margin:0;padding:0;width:100%!important;background-color:#f1efe9}@media only screen and (max-width:620px){.email-container{width:100%!important;padding:0 8px!important}.card-pad{padding:22px 18px!important}.hero-pad{padding:26px 18px!important}.full-btn{width:100%!important;text-align:center!important}}</style>' +
-    '<script type="application/ld+json">{"@context":"http://schema.org","@type":"EmailMessage","description":"' + htmlEscape_(kind.label) + ' received confirmation ' + ref + ' for ' + firstName + ' - Bill Layne Insurance"}</script>' +
+    '<head>' +
+    '<meta charset="UTF-8">' +
+    '<meta name="viewport" content="width=device-width,initial-scale=1.0">' +
+    '<meta http-equiv="X-UA-Compatible" content="IE=edge">' +
+    '<meta name="x-apple-disable-message-reformatting">' +
+    '<meta name="color-scheme" content="light only">' +
+    '<meta name="supported-color-schemes" content="light">' +
+    '<title>' + kind.label + ' received &mdash; ' + ref + ' | Bill Layne Insurance</title>' +
+    '<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800;900&display=swap" rel="stylesheet">' +
+    '<!--[if mso]><noscript><xml><o:OfficeDocumentSettings><o:AllowPNG/><o:PixelsPerInch>96</o:PixelsPerInch></o:OfficeDocumentSettings></xml></noscript><style>table{border-collapse:collapse} td,p,a,div,h1,h2{font-family:Arial,Helvetica,sans-serif!important}</style><![endif]-->' +
+    '<style>' +
+    ':root{color-scheme:light only;supported-color-schemes:light only}' +
+    'body,table,td,a{-webkit-text-size-adjust:100%;-ms-text-size-adjust:100%}' +
+    'table,td{mso-table-lspace:0;mso-table-rspace:0}' +
+    'img{-ms-interpolation-mode:bicubic;border:0;height:auto;line-height:100%;outline:none;text-decoration:none}' +
+    'body{margin:0;padding:0;width:100%!important;background-color:#EEF2F6}' +
+    '@media only screen and (max-width:620px){' +
+    '.email-container{width:100%!important;padding:0 8px!important}' +
+    '.card-pad{padding:20px 18px!important}' +
+    '.hero-pad{padding:22px 18px!important}' +
+    '.hero-headline{font-size:30px!important;line-height:1.08!important}' +
+    '.mobile-stack{display:block!important;width:100%!important;max-width:100%!important;padding-left:0!important;padding-right:0!important}' +
+    '.full-btn{display:block!important;text-align:center!important}' +
+    '.lg-agency{width:140px!important}' +
+    '}' +
+    '</style>' +
     '</head>' +
-    '<body style="margin:0;padding:0;width:100%!important;background-color:#f1efe9;">' +
-    '<div style="display:none;white-space:nowrap;font:15px courier;color:#f1efe9;line-height:0;width:600px!important;min-width:600px!important;max-width:600px!important;">' + new Array(31).join('&nbsp;') + '</div>' +
-    '<img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mNkYAAAAAYAAjCB0C8AAAAASUVORK5CYII=" width="600" height="1" alt="" style="display:block;width:600px!important;min-width:600px!important;max-width:600px!important;height:1px!important;line-height:1px;font-size:0;border:0;">' +
-    '<div style="display:none;font-size:1px;line-height:1px;max-height:0;max-width:0;opacity:0;overflow:hidden;mso-hide:all;">' + preheader + new Array(41).join('&zwnj;&nbsp;') + '</div>' +
-    '<!--[if mso]><table role="presentation" width="100%" cellpadding="0" cellspacing="0"><tr><td align="center"><table role="presentation" width="600" cellpadding="0" cellspacing="0"><tr><td><![endif]-->' +
-    '<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="background-color:#f1efe9;"><tr><td align="center" style="padding:20px 0;">' +
-    '<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" class="email-container" style="max-width:600px;margin:0 auto;">' +
-    rows +
+    '<body style="margin:0;padding:0;background-color:#EEF2F6;font-family:' + GW_FONT + '">' +
+    '<div id="gmail-email-content">' +
+    '<div style="display:none;white-space:nowrap;font:15px courier;color:#EEF2F6;line-height:0;width:600px!important;min-width:600px!important;max-width:600px!important">' + new Array(31).join('&nbsp;') + '</div>' +
+    '<img src="' + GW_SPACER_PNG + '" width="600" height="1" alt="" style="display:block;width:600px!important;min-width:600px!important;max-width:600px!important;height:1px!important;line-height:1px;font-size:0;border:0;">' +
+    '<div style="display:none;max-height:0;overflow:hidden;font-size:1px;line-height:1px;color:#EEF2F6;mso-hide:all">' + preheader + '&#847;&#847;&#847;&#847;&#847;&#847;</div>' +
+    '<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" bgcolor="#EEF2F6" style="background-color:#EEF2F6">' +
+    '<tr><td align="center" style="padding:20px 0 36px 0">' +
+    '<!--[if mso]><table role="presentation" width="600" cellpadding="0" cellspacing="0" border="0" align="center"><tr><td><![endif]-->' +
+    '<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" class="email-container" style="max-width:600px;margin:0 auto;background-color:#FFFFFF;border-radius:20px;overflow:hidden;border:1px solid #DCE4EE;box-shadow:0 10px 28px rgba(11,31,58,0.07)">' +
+    gwHeader_() +
+    hero +
+    meta +
+    body +
+    nextStep +
+    gwFooter_(disclosure) +
     '</table>' +
-    '</td></tr></table>' +
-    '<!--[if mso]></td></tr></table></td></tr></table><![endif]-->' +
+    '<!--[if mso]></td></tr></table><![endif]-->' +
+    '</td></tr>' +
+    '</table>' +
+    '</div>' +
     '</body></html>';
 }
 
